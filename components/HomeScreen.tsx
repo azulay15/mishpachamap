@@ -95,7 +95,7 @@ export function HomeScreen({ data, city }: Props) {
         )}
       </main>
       <footer style={{ padding: "16px 24px", borderTop: "1px solid var(--stroke-weak)", fontSize: 11.5, color: "var(--grey-500)", textAlign: "center" }}>
-        גבולות השכונות מבוססים על אזורים סטטיסטיים של הלמ״ס (2022). חלק מנתוני הנכסים הם נתוני הדגמה.
+        גבולות השכונות מבוססים על אזורים סטטיסטיים של הלמ״ס (2022).
       </footer>
       <MobileTabBar />
     </div>

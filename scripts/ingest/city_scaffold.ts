@@ -108,7 +108,7 @@ async function main() {
   console.log(`  ],`);
   console.log(`  demographicsOut: "${id}.demographics.json", crimeOut: "${id}.crime.json", schoolsOut: "${id}.schools.json",`);
   console.log(`  transitOut: "${id}.transit.json", environmentOut: "${id}.environment.json", pricesOut: "${id}.prices.json",`);
-  console.log(`  moeCityName: "${nameHe}", gtfsCityName: "${nameHe}",`);
+  console.log(`  gtfsCityName: "${nameHe}",`);
   console.log(`};\n`);
   console.log(`Then: add \`${id}\` to CITIES (both files), run \`npm run city:build -- --city ${id}\`, then \`npm run city:qa -- --city ${id}\`.`);
   console.log(`⚠ The ${feats.length}-area count is authoritative; the ${cand.length} anchors are a DRAFT — prune neighbors, add missing neighborhoods (cross-check Wikipedia + the municipal site), and add statOverrides for boundary areas.\n`);

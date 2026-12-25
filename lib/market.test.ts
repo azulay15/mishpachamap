@@ -64,7 +64,7 @@ describe("market prices", () => {
 describe("budget scoring with rent", () => {
   const facts: NeighborhoodFacts = {
     id: "t", avgListing: 9_000_000, market, gardenAvailability: 0.5, schoolWalkMeters: 300, parkMeters: 200,
-    shopMeters: 300, transitMeters: 400, quietScore: 70, greenScore: 70, celiacDistance: null, celiacDensity: 0,
+    shopMeters: 300, transitMeters: 400, quietScore: 70, greenScore: 70,
   };
   const renter = { ...PERSONA_DEFAULT, deal: "rent" as const, rentBudget: { min: 6000, max: 7500 }, rooms: { min: 4, max: 4 } };
 

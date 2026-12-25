@@ -12,14 +12,11 @@ import { externalSearchUrls } from "@/lib/externalLinks";
 import { defaultCity, cityExternal, type City } from "@/lib/cities";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { ListingWalkingSection } from "./ListingWalkingSection";
-import { arnonaRateFor, monthlyArnona } from "@/lib/arnona";
 
 type Props = {
   listing: ListingRow;
   /** Hebrew name of the neighborhood the listing belongs to. */
   neighborhoodHe: string;
-  /** Stable neighborhood id (e.g. "hashvatim") — used for arnona lookup. */
-  neighborhoodId: string;
   /** WGS84 coordinates used to drop the Street View pegman. Listings without
    *  their own geocoded point fall back to the neighborhood center. */
   location: { lat: number; lng: number } | null;
@@ -29,15 +26,12 @@ type Props = {
   city?: City;
 };
 
-export function PropertyDetailSheet({ listing, neighborhoodHe, neighborhoodId, location, onClose, onExplainMatch, city = defaultCity() }: Props) {
+export function PropertyDetailSheet({ listing, neighborhoodHe, location, onClose, onExplainMatch, city = defaultCity() }: Props) {
   const { hasListing, toggleListing } = useFavorites();
   const isFav = hasListing(listing.id);
   const [leadOpen, setLeadOpen] = useState<LeadKind | null>(null);
   const [streetViewOpen, setStreetViewOpen] = useState(false);
   const trapRef = useFocusTrap<HTMLDivElement>(true);
-
-  const arnonaRate = arnonaRateFor(neighborhoodId);
-  const arnonaMonthly = arnonaRate ? monthlyArnona(arnonaRate, listing.sqm) : null;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -174,11 +168,6 @@ export function PropertyDetailSheet({ listing, neighborhoodHe, neighborhoodId, l
             >
               {NIS(listing.price_nis)}
             </div>
-            {arnonaMonthly != null && (
-              <div style={{ fontSize: 11, color: "var(--grey-500)", marginTop: 2 }}>
-                + ארנונה משוערת ~{NISshort(arnonaMonthly)}/חודש
-              </div>
-            )}
             <div style={{ fontSize: 14, fontWeight: 700, marginTop: 4 }}>{listing.address}</div>
             <div style={{ fontSize: 12, color: "var(--grey-500)" }}>{neighborhoodHe}</div>
           </div>
@@ -278,7 +267,7 @@ export function PropertyDetailSheet({ listing, neighborhoodHe, neighborhoodId, l
             lineHeight: "16px",
           }}
         >
-          נכס מסונתז ל-V1 (תג <code>synthetic-v1</code>). הנתונים החיים — מחירים, תמונות, סטטוס — נמצאים באתרים המקוריים שלמעלה.
+          הנתונים העדכניים של הנכס (מחיר, תמונות, סטטוס) נמצאים באתרים המקוריים שלמעלה.
         </footer>
       </div>
 

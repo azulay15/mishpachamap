@@ -1,57 +1,80 @@
 /**
- * Rebuild the schools table from AUTHORITATIVE Ministry of Education data,
- * replacing the OSM-derived list that was 70% wrong (24/34 schools were outside
- * Modi'in, 23 stuck on one bad-geocode point ~11km away).
+ * Schools, kindergartens and daycare centres per city, from the Ministry of
+ * Education's CURRENT registry of institutions.
  *
  * Sources (data.gov.il):
- *   - mosdot (5548fd63…): the roster — semel, name, grades, sector, supervision,
- *     students, bagrut. Filter `שם ישוב` = "מודיעין-מכבים-" (the value is
- *     truncated in the dataset), EXCLUDING "מודיעין עילית" (a different city).
- *   - coordinates (5c5d6bb0…): exact location per semel. NOTE the `UTM_X`/`UTM_Y`
- *     columns are mislabeled — their values are plain WGS84 lon/lat.
+ *   - mosdot_edu (2055063b…): every active institution with its type, sector,
+ *     supervision, education stage and location (Israel TM grid). Refreshed by
+ *     the ministry; one row per institution. This replaced the older "mosdot"
+ *     roster (5548fd63…), whose newest year is 2015.
  *   - rama_meitzav "הישגים בית ספרי" (b81f0760…): achievement scores per
- *     semel/year/grade/subject (~500 scale). Stale (2008–2020) but real; we take
- *     each school's most recent year and average across subjects/grades.
+ *     semel/year/grade/subject (~500 scale). Ends in 2017, so the year always
+ *     travels with the score; we average each school's most recent year.
  *
- * Writes BOTH:
- *   - the DB `schools` table (existing columns: id, name_he, point, level,
- *     meitzav_score, rating_year) so the schools_within_meters RPC + school_score
- *     become correct (re-run `npm run metrics:recompute` after);
- *   - public/schools.modiin.json with the full metadata (sector/grades/bagrut/
- *     students), ready for the "schools within walking distance" panel once
- *     migration 0003_school_metadata.sql adds those columns.
+ * The registry has no pupil counts, grade ranges or matriculation flag, so those
+ * fields are null/false rather than carried over from the 2015 roster.
  *
- * Usage:  npm run ingest:schools:moe
+ * HONESTY RULE: an institution the ministry could only place at the centre of a
+ * locality or a neighborhood has no usable address. It is written with null
+ * coordinates, and the app leaves it off the map and out of walking distances.
+ *
+ * Writes public/<city schoolsOut>: { meta, schools, preschools }. With --db it
+ * also rebuilds the DB `schools` table (the WHOLE table, so Modi'in only).
+ *
+ * Usage:  npm run ingest:schools:moe -- --city haifa
+ *         npm run ingest:schools:moe -- --all
  */
-import { sb, wktPoint } from "./_env";
-import { CITIES } from "./cities";
+import { writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { CITIES, type CityConfig } from "./cities";
+import { itmToWgs84 } from "./itm";
 
-const MOSDOT = "5548fd63-5868-4053-ad81-98caddc5e232";
-const COORDS = "5c5d6bb0-755d-470d-84b6-d7dd3135ba9c";
+const REGISTRY = "2055063b-93e8-4d6a-b2c5-c253d18c0cf6";
 const MEITZAV = "b81f0760-2562-4a27-9db7-699542d071a0";
+
+/** Registry types that are schools a child is enrolled in. Support centres,
+ *  colleges, boarding houses and teacher centres are left out. */
+const SCHOOL_TYPES = new Set([
+  "בית ספר",
+  "ישיבה תיכונית",
+  "ישיבה קטנה",
+  "אולפנה",
+  "תלמוד תורה",
+  'בי"ס כנסייתי',
+  'בי"ס חקלאי',
+  'בי"ס תורני',
+]);
+const PRESCHOOL_TYPES: Record<string, "gan" | "daycare"> = { "גן ילדים": "gan", "מעון יום": "daycare" };
+
+/** SHLAV_CHINUH code → the app's level id. */
+const LEVELS: Record<number, string> = {
+  1: "elementary",
+  2: "middle-high",
+  3: "middle",
+  4: "high",
+  5: "elementary-middle",
+  6: "elementary-high",
+  7: "all-grades",
+};
+const SUPERVISION: Record<string, string> = { ממלכתי: 'מ"מ', "ממלכתי דתי": 'ממ"ד', חרדי: "חרדי" };
+/** Placed at the middle of a locality / neighborhood: not a real address. */
+const VAGUE_PLACEMENT = new Set(["מוקם במרכז ישוב", "מוקם לפי ישוב ושם שכונה"]);
 
 type Rec = Record<string, unknown>;
 
-async function ckan(resource: string, params: Record<string, string>): Promise<Rec[]> {
-  const qs = new URLSearchParams({ resource_id: resource, ...params });
-  const res = await fetch(`https://data.gov.il/api/3/action/datastore_search?${qs}`, {
-    headers: { "User-Agent": "MishpachaMap/0.1", Accept: "application/json" },
-  });
-  if (!res.ok) throw new Error(`CKAN ${resource}: ${res.status}`);
-  const j = (await res.json()) as { success: boolean; result?: { records: Rec[] } };
-  if (!j.success || !j.result) throw new Error(`CKAN ${resource}: success=false`);
-  return j.result.records;
-}
-
-/** Every matching row, paged. The mosdot roster has one row per institution
- *  PER YEAR, so a big city blows far past a single page (Jerusalem ~13k rows,
- *  Haifa ~3.2k) and a single `limit` silently returns only the oldest years. */
-async function ckanAll(resource: string, params: Record<string, string>, pageSize = 1000): Promise<Rec[]> {
+async function ckanAll(resource: string, filters?: Rec, pageSize = 5000): Promise<Rec[]> {
   const out: Rec[] = [];
-  for (let offset = 0; ; offset += pageSize) {
-    const page = await ckan(resource, { ...params, limit: String(pageSize), offset: String(offset) });
-    out.push(...page);
-    if (page.length < pageSize) return out;
+  for (;;) {
+    const qs = new URLSearchParams({ resource_id: resource, limit: String(pageSize), offset: String(out.length), sort: "_id" });
+    if (filters) qs.set("filters", JSON.stringify(filters));
+    const res = await fetch(`https://data.gov.il/api/3/action/datastore_search?${qs}`, {
+      headers: { "User-Agent": "neighborhood-data-ingest/0.1", Accept: "application/json" },
+    });
+    if (!res.ok) throw new Error(`CKAN ${resource}: ${res.status}`);
+    const j = (await res.json()) as { success: boolean; result?: { records: Rec[]; total: number } };
+    if (!j.success || !j.result) throw new Error(`CKAN ${resource}: success=false`);
+    out.push(...j.result.records);
+    if (j.result.records.length === 0 || out.length >= j.result.total) return out;
   }
 }
 
@@ -60,139 +83,123 @@ const num = (v: unknown): number | null => {
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
 };
+const text = (v: unknown): string => String(v ?? "").replace(/\s+/g, " ").trim();
 
-/** Undo the CSV double-quote escaping that mangles some Hebrew fields
- *  (e.g. `"מ""מ"` → `מ"מ`, `"ת""ת מכתב מאליהו"` → `ת"ת מכתב מאליהו`). */
-const cleanHe = (v: unknown): string =>
-  String(v ?? "").replace(/^"+|"+$/g, "").replace(/""/g, '"').trim();
-
-/** Hebrew/English level from the grade span (משכבה..עד שכבה). */
-function levelFromGrades(from: number | null, to: number | null): string {
-  if (to != null && to <= 6) return "elementary";
-  if (from != null && from >= 7 && (to == null || to <= 9)) return "middle";
-  if (from != null && from >= 10) return "high";
-  if (from != null && to != null && from <= 6 && to >= 7) return "elementary-middle";
-  return "other";
+function locate(r: Rec): { lon: number; lat: number } | null {
+  const x = num(r.X);
+  const y = num(r.Y);
+  if (!x || !y || VAGUE_PLACEMENT.has(text(r.TEUR_STATUS_GEOCODE))) return null;
+  const [lon, lat] = itmToWgs84(x, y);
+  return { lon: Math.round(lon * 1e5) / 1e5, lat: Math.round(lat * 1e5) / 1e5 };
 }
 
-async function coordOf(semel: number): Promise<{ lon: number; lat: number; acc: string | null } | null> {
-  const recs = await ckan(COORDS, { limit: "2", filters: JSON.stringify({ SEMEL_MOSAD: String(semel) }) });
-  const r = recs[0];
-  if (!r) return null;
-  const lon = num(r.UTM_X); // mislabeled — actually WGS84 lon
-  const lat = num(r.UTM_Y); // mislabeled — actually WGS84 lat
-  if (lon == null || lat == null) return null;
-  return { lon, lat, acc: (r.RAMAT_DIYUK_MIKUM as string) ?? null };
+/** semel → average score of the school's most recent tested year. */
+async function loadMeitzav(): Promise<Map<number, { score: number; year: number }>> {
+  const bySemel = new Map<number, { year: number; scores: number[] }>();
+  for (const r of await ckanAll(MEITZAV)) {
+    const semel = num(r.semel_mosad);
+    const year = num(r.year);
+    const score = num(r.score);
+    if (semel == null || year == null) continue;
+    let cur = bySemel.get(semel);
+    if (!cur || year > cur.year) bySemel.set(semel, (cur = { year, scores: [] }));
+    if (year === cur.year && score != null) cur.scores.push(score);
+  }
+  const out = new Map<number, { score: number; year: number }>();
+  for (const [semel, { year, scores }] of bySemel) {
+    if (scores.length) out.set(semel, { year, score: Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) });
+  }
+  return out;
 }
 
-async function meitzavOf(semel: number): Promise<{ score: number; year: number } | null> {
-  const recs = await ckan(MEITZAV, { limit: "500", filters: JSON.stringify({ semel_mosad: String(semel) }) });
-  if (recs.length === 0) return null;
-  const latest = Math.max(...recs.map((r) => num(r.year) ?? 0));
-  const scores = recs.filter((r) => num(r.year) === latest).map((r) => num(r.score)).filter((n): n is number => n != null);
-  if (scores.length === 0) return null;
-  return { score: Math.round(scores.reduce((a, b) => a + b, 0) / scores.length), year: latest };
+async function buildCity(city: CityConfig, meitzav: Map<number, { score: number; year: number }>, writeDb: boolean) {
+  const records = (await ckanAll(REGISTRY, { SEMEL_ISHUV_PNIM: city.semelYishuv })).filter(
+    (r) => text(r.TEUR_STATUS) === "פעיל",
+  );
+  const schools = [];
+  const preschools = [];
+  for (const r of records) {
+    const type = text(r.TEUR_TAT_SUG_MISGERET);
+    const semel = num(r.SEMEL_MOSAD);
+    if (semel == null) continue;
+    const at = locate(r);
+    if (SCHOOL_TYPES.has(type)) {
+      const mz = meitzav.get(semel);
+      const supervision = text(r.TEUR_PIKOH1);
+      schools.push({
+        semel,
+        name_he: text(r.SHEM_MOSAD),
+        level: LEVELS[num(r.SHLAV_CHINUH) ?? 0] ?? "other",
+        grade_from: null,
+        grade_to: null,
+        sector: text(r.TEUR_MIGZAR) || null,
+        supervision: SUPERVISION[supervision] ?? (supervision || null),
+        special_education: text(r.TEUR_SUG_CHINUCH) === "מיוחד",
+        students: null,
+        offers_bagrut: false,
+        lon: at?.lon ?? null,
+        lat: at?.lat ?? null,
+        geocode_accuracy: text(r.RAMAT_DIYUK_MIKUM) || null,
+        meitzav_score: mz?.score ?? null,
+        meitzav_year: mz?.year ?? null,
+      });
+    } else if (PRESCHOOL_TYPES[type] && at) {
+      preschools.push({ semel, name: text(r.SHEM_MOSAD), kind: PRESCHOOL_TYPES[type], lon: at.lon, lat: at.lat });
+    }
+  }
+  if (schools.length === 0) throw new Error("no schools returned — refusing to overwrite the file");
+  schools.sort((a, b) => a.semel - b.semel);
+  preschools.sort((a, b) => a.semel - b.semel);
+
+  const outName = city.schoolsOut ?? `${city.id}.schools.json`;
+  const lines = (rows: unknown[]) => rows.map((x) => "    " + JSON.stringify(x)).join(",\n");
+  const meta = {
+    source: "MoE institutions registry (mosdot_edu) + RAMA meitzav (data.gov.il)",
+    semel_yishuv: city.semelYishuv,
+    as_of: new Date().toISOString().slice(0, 10),
+  };
+  writeFileSync(
+    resolve(process.cwd(), "public", outName),
+    `{\n  "meta": ${JSON.stringify(meta)},\n  "schools": [\n${lines(schools)}\n  ],\n  "preschools": [\n${lines(preschools)}\n  ]\n}\n`,
+    "utf8",
+  );
+  const placed = schools.filter((s) => s.lon != null);
+  console.log(
+    `✓ ${city.id.padEnd(14)} ${schools.length} schools (${placed.length} located, ${schools.filter((s) => s.meitzav_score != null).length} with meitzav) · ${preschools.length} preschools → public/${outName}`,
+  );
+
+  if (writeDb) {
+    const { sb, wktPoint } = await import("./_env");
+    const { error: delErr } = await sb.from("schools").delete().neq("id", "__none__");
+    if (delErr) throw new Error(`delete: ${delErr.message}`);
+    const { error: insErr } = await sb.from("schools").insert(
+      placed.map((s) => ({
+        id: `moe-${s.semel}`,
+        name_he: s.name_he,
+        point: wktPoint([s.lon as number, s.lat as number]),
+        level: s.level,
+        meitzav_score: s.meitzav_score,
+        rating_year: s.meitzav_year,
+      })),
+    );
+    if (insErr) throw new Error(`insert: ${insErr.message}`);
+    console.log(`  wrote ${placed.length} schools to the DB. Next: npm run metrics:recompute`);
+  }
 }
 
 async function main() {
-  const cityArg = (() => {
-    const i = process.argv.indexOf("--city");
-    return i >= 0 ? process.argv[i + 1] : "modiin";
-  })();
-  const city = CITIES[cityArg];
-  if (!city) {
-    console.error(`Unknown city "${cityArg}". Known: ${Object.keys(CITIES).join(", ")}`);
+  const i = process.argv.indexOf("--city");
+  const all = process.argv.includes("--all");
+  const writeDb = process.argv.includes("--db");
+  const ids = all ? Object.keys(CITIES).filter((id) => id !== "mevomodiim") : [i >= 0 ? process.argv[i + 1] : "modiin"];
+  if (writeDb && all) throw new Error("--db replaces the whole schools table; run it for one city only.");
+  const unknown = ids.filter((id) => !CITIES[id]);
+  if (unknown.length) {
+    console.error(`Unknown city "${unknown.join(", ")}". Known: ${Object.keys(CITIES).join(", ")}`);
     process.exit(1);
   }
-  const CITY = city.moeCityName ?? city.id; // MoE "שם ישוב" filter value
-  const outName = city.schoolsOut ?? `${city.id}.schools.json`;
-  const writeDb = process.argv.includes("--db");
-
-  console.log(`→ fetching MoE roster (mosdot) for ${city.id} ("${CITY}")…`);
-  const all = await ckanAll(MOSDOT, { filters: JSON.stringify({ "שם ישוב": CITY }) });
-  // Latest year per semel; keep schools (grade-bearing), drop kindergartens.
-  const latestBySemel = new Map<number, Rec>();
-  for (const r of all) {
-    const semel = num(r["סמל מוסד"]);
-    if (semel == null) continue;
-    const y = num(r["שנה"]) ?? 0;
-    const prev = latestBySemel.get(semel);
-    if (!prev || (num(prev["שנה"]) ?? 0) < y) latestBySemel.set(semel, r);
-  }
-  const schools = [...latestBySemel.values()].filter((r) => {
-    const t = String(r["סוג מוסד"] ?? "");
-    const from = num(r["משכבה"]);
-    return !t.includes("גן") && from != null; // has grades → a school, not a gan
-  });
-  console.log(`  ${schools.length} ${city.id} schools (from ${latestBySemel.size} institutions)`);
-
-  const rows: Array<{ id: string; name_he: string; point: string; level: string; meitzav_score: number | null; rating_year: number | null }> = [];
-  const full: Rec[] = [];
-  let geocoded = 0;
-  let withMeitzav = 0;
-  for (const s of schools) {
-    const semel = num(s["סמל מוסד"])!;
-    const name = cleanHe(s["שם מוסד"]);
-    const from = num(s["משכבה"]);
-    const to = num(s["עד שכבה"]);
-    const level = levelFromGrades(from, to);
-    const coord = await coordOf(semel);
-    const mz = await meitzavOf(semel);
-    if (coord) geocoded++;
-    if (mz) withMeitzav++;
-    if (coord) {
-      rows.push({
-        id: `moe-${semel}`,
-        name_he: name,
-        point: wktPoint([coord.lon, coord.lat]),
-        level,
-        meitzav_score: mz?.score ?? null,
-        rating_year: mz?.year ?? null,
-      });
-    }
-    full.push({
-      semel,
-      name_he: name,
-      level,
-      grade_from: from,
-      grade_to: to,
-      sector: cleanHe(s["מגזר"]) || null,
-      supervision: cleanHe(s["פיקוח"]) || null,
-      students: num(s["סהכ תלמידים במוסד"]),
-      offers_bagrut: String(s["מגיש לבגרות"] ?? "").includes("כן") || s["מגיש לבגרות"] === 1,
-      lon: coord?.lon ?? null,
-      lat: coord?.lat ?? null,
-      geocode_accuracy: coord?.acc ?? null,
-      meitzav_score: mz?.score ?? null,
-      meitzav_year: mz?.year ?? null,
-    });
-    console.log(`  ${coord ? "✓" : "○"} ${String(semel).padEnd(7)} ${name.slice(0, 26).padEnd(27)} ${level.padEnd(10)} ${mz ? "מיצ״ב " + mz.score + " (" + mz.year + ")" : "—"}${coord ? "" : "  NO COORDS"}`);
-  }
-
-  // Static file (full metadata, panel-ready).
-  const { writeFileSync } = await import("node:fs");
-  const { resolve } = await import("node:path");
-  writeFileSync(
-    resolve(process.cwd(), "public", outName),
-    JSON.stringify({ meta: { source: "MoE mosdot + coordinates + RAMA meitzav (data.gov.il)", locality: CITY, generated: "static; DB has id/name/point/level/meitzav" }, schools: full }, null, 2) + "\n",
-    "utf8",
-  );
-
-  // Rebuild the DB schools table (DML only — no migration). GATED behind --db
-  // because it wipes the WHOLE table: running it for a second city without the
-  // flag would delete the first city's schools. The app reads the static file,
-  // so the DB write is only needed for the compute_metrics school_score RPC.
-  if (writeDb) {
-    console.log(`\n→ replacing DB schools table with ${rows.length} correctly-located schools…`);
-    const { error: delErr } = await sb.from("schools").delete().neq("id", "__none__");
-    if (delErr) throw new Error(`delete: ${delErr.message}`);
-    const { error: insErr } = await sb.from("schools").insert(rows);
-    if (insErr) throw new Error(`insert: ${insErr.message}`);
-    console.log(`✓ wrote ${rows.length} schools to DB`);
-  }
-
-  console.log(`✓ wrote public/${outName} (${full.length} schools, ${geocoded}/${schools.length} geocoded, ${withMeitzav} with meitzav)`);
-  if (writeDb) console.log(`\nNext: npm run metrics:recompute   (updates school_score from the corrected schools)`);
+  const meitzav = await loadMeitzav();
+  for (const id of ids) await buildCity(CITIES[id], meitzav, writeDb);
 }
 
 main().catch((e) => {

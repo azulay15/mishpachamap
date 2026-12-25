@@ -46,7 +46,6 @@ export function PersonaPill() {
         style={pillBase}
       >
         <Avatar initial={initial} />
-        {p.celiacInFamily && <MMIcon name="gluten" size={12} color="var(--layer-celiac)" />}
         <MMIcon name="settings" size={13} color="var(--grey-500)" />
       </button>
     );
@@ -81,9 +80,6 @@ export function PersonaPill() {
         >
           {familyName}
         </span>
-        {p.celiacInFamily && (
-          <MMIcon name="gluten" size={12} color="var(--layer-celiac)" />
-        )}
         <MMIcon name="chevron-down" size={14} color="var(--grey-500)" />
       </button>
 
@@ -136,24 +132,6 @@ export function PersonaPill() {
             />
           </div>
 
-          {p.celiacInFamily && (
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                padding: "6px 10px",
-                borderRadius: 6,
-                background: "rgba(212,90,138,0.08)",
-                color: "var(--layer-celiac)",
-                fontSize: 11,
-                fontWeight: 700,
-              }}
-            >
-              <MMIcon name="gluten" size={12} color="var(--layer-celiac)" />
-              צליאק במשפחה — מועדף Celiac-Friendly
-            </div>
-          )}
 
           <button
             type="button"

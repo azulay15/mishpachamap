@@ -38,9 +38,6 @@ export type POIFeatureProps = {
   photo_page_url?: string | null;
   photo_license?: string | null;
   photo_artist?: string | null;
-  /** Playground attributes (from scripts/ingest/seed_playgrounds.ts). */
-  has_shade?: boolean | null;
-  modern_equipment?: boolean | null;
 };
 
 type Props = {
@@ -71,7 +68,6 @@ const POI_TYPE_META: Record<string, { he: string; icon: string }> = {
   shop: { he: "מרכול / קניות", icon: `<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>` },
   transit: { he: "תחבורה", icon: `<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>` },
   community: { he: "בית כנסת / קהילה", icon: `<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>` },
-  celiac: { he: "ללא גלוטן", icon: `<path d="m2 22 10-10"/><path d="m16 8-1.17 1.17"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="m8 8-.53.53a3.5 3.5 0 0 0 0 4.94L9 15l1.53-1.53c.55-.55.88-1.25.98-1.97"/><path d="M10.91 5.26c.15-.26.34-.51.56-.73L13 3l1.53 1.53a3.5 3.5 0 0 1 .28 4.62"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="m16 16-.53.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.49 3.49 0 0 1 1.97-.98"/><path d="M18.74 13.09c.26-.15.51-.34.73-.56L21 11l-1.53-1.53a3.5 3.5 0 0 0-4.62-.28"/><line x1="2" x2="22" y1="2" y2="22"/>` },
   playground: { he: "מתקן משחק", icon: `<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>` },
 };
 const POI_DEFAULT_ICON = `<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>`;
@@ -297,26 +293,16 @@ export function MMMap({
           // Scale with zoom so a whole-city view isn't buried under dots.
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 2.5, 13, 4.5, 15, 7],
           "circle-color": [
-            "case",
-            // Playground without shade: hollow (white core, orange ring).
-            ["all",
-              ["==", ["get", "type"], "playground"],
-              ["!=", ["get", "has_shade"], true],
-            ],
-            token("--hn-map-edge"),
-            [
-              "match",
-              ["get", "type"],
-              "school", poiColor("school"),
-              "preschool", poiColor("preschool"),
-              "park", poiColor("park"),
-              "shop", poiColor("shop"),
-              "transit", poiColor("transit"),
-              "community", poiColor("community"),
-              "celiac", poiColor("celiac"),
-              "playground", poiColor("playground"),
-              /* default */ token("--hn-text-3"),
-            ],
+            "match",
+            ["get", "type"],
+            "school", poiColor("school"),
+            "preschool", poiColor("preschool"),
+            "park", poiColor("park"),
+            "shop", poiColor("shop"),
+            "transit", poiColor("transit"),
+            "community", poiColor("community"),
+            "playground", poiColor("playground"),
+            /* default */ token("--hn-text-3"),
           ],
           "circle-stroke-color": [
             "case",
@@ -382,19 +368,6 @@ export function MMMap({
         if (!f) return;
         const props = f.properties ?? {};
         const coords = (f.geometry as GeoJSON.Point).coordinates as [number, number];
-        let extra = "";
-        if (props.type === "playground") {
-          const shade = props.has_shade === true;
-          const modern = props.modern_equipment === true;
-          extra = `<div style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;">
-            <span style="background: ${shade ? token("--hn-warning-bg") : token("--hn-surface-2")}; color: ${shade ? token("--hn-warning") : token("--hn-text-3")}; padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 700;">
-              ${shade ? "✓ הצללה" : "✗ ללא הצללה"}
-            </span>
-            <span style="background: ${modern ? token("--hn-positive-bg") : token("--hn-surface-2")}; color: ${modern ? token("--hn-positive") : token("--hn-text-3")}; padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 700;">
-              ${modern ? "✓ מתקנים מודרניים" : "מתקנים ישנים"}
-            </span>
-          </div>`;
-        }
         const photoBlock = props.photo_url
           ? renderPhotoBlock({
               url: props.photo_url as string,
@@ -410,7 +383,6 @@ export function MMMap({
             `<div style="font-family: var(--font-heb); min-width: 190px; max-width: 240px; padding: 2px;">
                ${photoBlock}
                ${poiPopupHeader((props.type as string) ?? "", (props.name_he as string) ?? "")}
-               ${extra}
              </div>`,
           )
           .addTo(map);

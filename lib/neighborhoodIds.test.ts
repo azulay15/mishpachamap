@@ -5,9 +5,8 @@ import { CITIES } from "./cities";
 import { CITIES as BUILD_CITIES } from "../scripts/ingest/cities";
 
 /**
- * Neighborhood ids must be globally unique: favorites, ?n= deep links, the DB
- * metrics fallback and arnona rates are all keyed by the bare id, so two cities
- * sharing one cross-wire their data.
+ * Neighborhood ids must be globally unique: favorites, ?n= deep links and the
+ * DB metrics fallback are all keyed by the bare id, so two cities sharing one cross-wire their data.
  *
  * These three collisions predate the check. They're listed so the test guards
  * every NEW city without renaming existing ids (that needs a migration of saved

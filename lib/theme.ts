@@ -45,7 +45,6 @@ export const FALLBACK = {
   "--hn-poi-transit": "#5B6670",
   "--hn-poi-community": "#7A5BC0",
   "--hn-poi-clinic": "#C2477E",
-  "--hn-poi-celiac": "#C2477E",
   "--hn-poi-playground": "#D9661F",
 } as const;
 
@@ -68,7 +67,6 @@ const POI_TOKEN: Record<string, TokenName> = {
   transit: "--hn-poi-transit",
   community: "--hn-poi-community",
   clinic: "--hn-poi-clinic",
-  celiac: "--hn-poi-celiac",
   playground: "--hn-poi-playground",
 };
 

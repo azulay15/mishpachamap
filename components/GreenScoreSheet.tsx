@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { breakdownForGreenScore, colorFor } from "@/lib/greenscore";
 import { ScoreChip } from "./ScoreChip";
 import { MMIcon } from "@/lib/icons";
 import { useFocusTrap } from "@/lib/useFocusTrap";
@@ -9,13 +8,12 @@ import { useFocusTrap } from "@/lib/useFocusTrap";
 type Props = {
   /** Neighborhood Hebrew name to show in the header. */
   neighborhoodHe: string;
-  /** Overall GreenScore 0-100. */
+  /** GreenScore 0-100: green share of the neighborhood, 25% or more = 100. */
   score: number;
   onClose: () => void;
 };
 
 export function GreenScoreSheet({ neighborhoodHe, score, onClose }: Props) {
-  const components = breakdownForGreenScore(score);
   const trapRef = useFocusTrap<HTMLDivElement>(true);
 
   // Close on Escape.
@@ -41,7 +39,7 @@ export function GreenScoreSheet({ neighborhoodHe, score, onClose }: Props) {
       }}
       role="dialog"
       aria-modal="true"
-      aria-label={`פירוט GreenScore עבור ${neighborhoodHe}`}
+      aria-label={`הסבר על GreenScore עבור ${neighborhoodHe}`}
     >
       <div
         ref={trapRef}
@@ -75,7 +73,7 @@ export function GreenScoreSheet({ neighborhoodHe, score, onClose }: Props) {
               GreenScore · {neighborhoodHe}
             </h3>
             <div style={{ fontSize: 12, color: "var(--grey-500)", marginTop: 2 }}>
-              ציון מסכם של 7 רכיבי איכות סביבה
+              כמה מהשטח של השכונה ירוק
             </div>
           </div>
           <button
@@ -89,11 +87,18 @@ export function GreenScoreSheet({ neighborhoodHe, score, onClose }: Props) {
           </button>
         </header>
 
-        {/* Component list */}
-        <div style={{ padding: "8px 20px 16px", display: "flex", flexDirection: "column", gap: 4 }}>
-          {components.map((c) => (
-            <ComponentRow key={c.label} {...c} />
-          ))}
+        <div style={{ padding: "16px 20px", fontSize: 14, lineHeight: "22px", color: "var(--grey-900)" }}>
+          <p style={{ margin: 0 }}>
+            {score >= 100
+              ? "לפחות 25% משטח השכונה"
+              : score > 0
+                ? `כ-${Math.max(1, Math.round(score / 4))}% משטח השכונה`
+                : "כמעט שום חלק משטח השכונה לא"}{" "}
+            מסומן כפארק, גינה, חורשה או שטח פתוח.
+          </p>
+          <p style={{ margin: "10px 0 0", color: "var(--grey-700)" }}>
+            שכונה שרבע מהשטח שלה ירוק מקבלת 100, והציון יורד בהתאם ככל שיש פחות.
+          </p>
         </div>
 
         {/* Footer / methodology note */}
@@ -106,55 +111,8 @@ export function GreenScoreSheet({ neighborhoodHe, score, onClose }: Props) {
             lineHeight: "16px",
           }}
         >
-          <strong style={{ color: "var(--grey-700)" }}>שיטת חישוב (V1):</strong>{" "}
-          ערכי הרכיבים מבוססים על קווי בסיס אזוריים, מותאמים לציון הכללי של השכונה.
-          בגרסת הפריצה (V2) כל רכיב יחושב ממקור פתוח: NDVI לוויינים לעצים, OSM לפארקים,
-          data.gov.il לאיכות אוויר ורעש, ומשרד האנרגיה לסולארי.
+          מקור: OpenStreetMap. שטח ירוק שלא מופה שם לא נספר. איכות אוויר, רעש ומיחזור לא נכללים בציון.
         </footer>
-      </div>
-    </div>
-  );
-}
-
-function ComponentRow({ label, weight, value }: { label: string; weight: number; value: number }) {
-  return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "1fr 32px 64px",
-        alignItems: "center",
-        gap: 12,
-        padding: "10px 0",
-        borderBottom: "1px solid var(--grey-15)",
-      }}
-    >
-      <div>
-        <div style={{ fontSize: 13, fontWeight: 600, color: "var(--grey-900)" }}>{label}</div>
-        <div className="mm-score-bar" style={{ marginTop: 6 }}>
-          <i style={{ width: `${value}%`, background: colorFor(value) }} />
-        </div>
-      </div>
-      <div
-        style={{
-          fontSize: 11,
-          color: "var(--grey-500)",
-          fontWeight: 600,
-          textAlign: "center",
-        }}
-      >
-        {weight}%
-      </div>
-      <div
-        style={{
-          fontSize: 18,
-          fontWeight: 800,
-          fontFamily: "var(--font-inter, Inter)",
-          fontVariantNumeric: "tabular-nums",
-          color: colorFor(value),
-          textAlign: "end",
-        }}
-      >
-        {value}
       </div>
     </div>
   );

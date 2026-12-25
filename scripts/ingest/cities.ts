@@ -61,8 +61,6 @@ export type CityConfig = {
   environmentOut?: string;
   /** Output basename (under public/) for prices.ts (Govmap sale metrics). */
   pricesOut?: string;
-  /** MoE "שם ישוב" filter value for schools_moe (as stored in the dataset — may be truncated). */
-  moeCityName?: string;
   /** GTFS city name for transit.ts (Open Bus Stride spelling: spaces, no hyphens). */
   gtfsCityName?: string;
 };
@@ -111,7 +109,6 @@ const modiin: CityConfig = {
   transitOut: "transit.modiin.json",
   environmentOut: "modiin.environment.json",
   pricesOut: "modiin.prices.json",
-  moeCityName: "מודיעין-מכבים-", // truncated locality value in the MoE dataset
   gtfsCityName: "מודיעין מכבים רעות", // GTFS spelling: spaces, no hyphens
 };
 
@@ -177,7 +174,6 @@ const orYehuda: CityConfig = {
   transitOut: "oryehuda.transit.json",
   environmentOut: "oryehuda.environment.json",
   pricesOut: "oryehuda.prices.json",
-  moeCityName: "אור יהודה",
   gtfsCityName: "אור יהודה",
 };
 
@@ -242,7 +238,6 @@ const rishonLezion: CityConfig = {
   transitOut: "rishon.transit.json",
   environmentOut: "rishon.environment.json",
   pricesOut: "rishon.prices.json",
-  moeCityName: "ראשון לציון",
   gtfsCityName: "ראשון לציון",
 };
 
@@ -289,7 +284,6 @@ const kefarsava: CityConfig = {
   transitOut: "kefarsava.transit.json",
   environmentOut: "kefarsava.environment.json",
   pricesOut: "kefarsava.prices.json",
-  moeCityName: "כפר סבא",
   gtfsCityName: "כפר סבא",
 };
 
@@ -352,7 +346,6 @@ const raanana: CityConfig = {
   transitOut: "raanana.transit.json",
   environmentOut: "raanana.environment.json",
   pricesOut: "raanana.prices.json",
-  moeCityName: "רעננה",
   gtfsCityName: "רעננה",
 };
 
@@ -409,7 +402,6 @@ const herzliya: CityConfig = {
   transitOut: "herzliya.transit.json",
   environmentOut: "herzliya.environment.json",
   pricesOut: "herzliya.prices.json",
-  moeCityName: "הרצליה",
   gtfsCityName: "הרצליה",
 };
 
@@ -489,7 +481,6 @@ const netanya: CityConfig = {
   transitOut: "netanya.transit.json",
   environmentOut: "netanya.environment.json",
   pricesOut: "netanya.prices.json",
-  moeCityName: "נתניה",
   gtfsCityName: "נתניה",
 };
 
@@ -565,7 +556,6 @@ const petahTikva: CityConfig = {
   transitOut: "petahtikva.transit.json",
   environmentOut: "petahtikva.environment.json",
   pricesOut: "petahtikva.prices.json",
-  moeCityName: "פתח תקווה",
   gtfsCityName: "פתח תקווה",
 };
 
@@ -702,7 +692,6 @@ const haifa: CityConfig = {
   transitOut: "haifa.transit.json",
   environmentOut: "haifa.environment.json",
   pricesOut: "haifa.prices.json",
-  moeCityName: "חיפה",
   gtfsCityName: "חיפה",
 };
 
@@ -909,7 +898,6 @@ const jerusalem: CityConfig = {
   transitOut: "jerusalem.transit.json",
   environmentOut: "jerusalem.environment.json",
   pricesOut: "jerusalem.prices.json",
-  moeCityName: "ירושלים",
   gtfsCityName: "ירושלים",
 };
 
@@ -989,7 +977,6 @@ const telaviv: CityConfig = {
   transitOut: "telaviv.transit.json",
   environmentOut: "telaviv.environment.json",
   pricesOut: "telaviv.prices.json",
-  moeCityName: "תל אביב - יפו",
   gtfsCityName: "תל אביב יפו",
 };
 
@@ -1033,7 +1020,6 @@ const ramatgan: CityConfig = {
   transitOut: "ramatgan.transit.json",
   environmentOut: "ramatgan.environment.json",
   pricesOut: "ramatgan.prices.json",
-  moeCityName: "רמת גן",
   gtfsCityName: "רמת גן",
 };
 
@@ -1062,7 +1048,6 @@ const givatayim: CityConfig = {
   transitOut: "givatayim.transit.json",
   environmentOut: "givatayim.environment.json",
   pricesOut: "givatayim.prices.json",
-  moeCityName: "גבעתיים",
   gtfsCityName: "גבעתיים",
 };
 
@@ -1101,7 +1086,6 @@ const holon: CityConfig = {
   transitOut: "holon.transit.json",
   environmentOut: "holon.environment.json",
   pricesOut: "holon.prices.json",
-  moeCityName: "חולון",
   gtfsCityName: "חולון",
 };
 
@@ -1127,7 +1111,6 @@ const batyam: CityConfig = {
   transitOut: "batyam.transit.json",
   environmentOut: "batyam.environment.json",
   pricesOut: "batyam.prices.json",
-  moeCityName: "בת ים",
   gtfsCityName: "בת ים",
 };
 
@@ -1154,7 +1137,6 @@ const ramathasharon: CityConfig = {
   transitOut: "ramathasharon.transit.json",
   environmentOut: "ramathasharon.environment.json",
   pricesOut: "ramathasharon.prices.json",
-  moeCityName: "רמת השרון",
   gtfsCityName: "רמת השרון",
 };
 
@@ -1181,7 +1163,6 @@ const hodhasharon: CityConfig = {
   transitOut: "hodhasharon.transit.json",
   environmentOut: "hodhasharon.environment.json",
   pricesOut: "hodhasharon.prices.json",
-  moeCityName: "הוד השרון",
   gtfsCityName: "הוד השרון",
 };
 
@@ -1227,7 +1208,6 @@ const rehovot: CityConfig = {
   transitOut: "rehovot.transit.json",
   environmentOut: "rehovot.environment.json",
   pricesOut: "rehovot.prices.json",
-  moeCityName: "רחובות",
   gtfsCityName: "רחובות",
 };
 
@@ -1262,7 +1242,6 @@ const beersheva: CityConfig = {
   transitOut: "beersheva.transit.json",
   environmentOut: "beersheva.environment.json",
   pricesOut: "beersheva.prices.json",
-  moeCityName: "באר שבע",
   gtfsCityName: "באר שבע",
 };
 
