@@ -1,0 +1,171 @@
+{
+  "modiin": {
+    "verified": {
+      "hanechalim": [12000011, 12000015],
+      "hashvatim": [12000033],
+      "avneichen": [12000024, 12000025],
+      "hakramim": [12000021],
+      "masuah": [12000012, 12000013]
+    },
+    "withheld": ["hatsiporim"]
+  },
+  "oryehuda": {
+    "verified": {
+      "sakia": [24000012]
+    },
+    "withheld": ["kiryat-giora", "shchunot-dromiyot"]
+  },
+  "rishon": {
+    "verified": {},
+    "withheld": ["abramovich", "neve-hillel", "hashomer", "neurim", "mishor-hanof"]
+  },
+  "kefarsava": {
+    "verified": {
+      "tzafon": [69000016],
+      "merkaz": [69000052, 69000053],
+      "shikunei-mizrahi": [69000033],
+      "rishonim": [69000036, 69000037],
+      "hapoalim": [69000041, 69000042, 69000043],
+      "nordau": [69000044]
+    },
+    "withheld": ["hapark", "sirkin", "maoz", "ks-yeruka", "haprachim"]
+  },
+  "raanana": {
+    "verified": {
+      "kiryat-remez": [87000016, 87000017, 87000018, 87000019],
+      "kiryat-ganim": [87000025],
+      "merkaz-darom": [87000032, 87000034, 87000035, 87000036]
+    },
+    "withheld": []
+  },
+  "herzliya": {
+    "verified": {
+      "herzliya-bet": [64000063],
+      "nahalat-israel": [64000055],
+      "merkaz-hair": [64000032, 64000034, 64000035, 64000041, 64000042, 64000054],
+      "herzliya-hayeruka": [64000043, 64000044, 64000052],
+      "herzliya-hatzeira": [64000022]
+    },
+    "withheld": []
+  },
+  "netanya": {
+    "verified": {
+      "kiryat-sanz": [74000223, 74000231],
+      "kokhav-hatzafon": [74000213],
+      "neot-herzl": [74000211, 74000212],
+      "merkaz-hair-darom": [74000324, 74000331, 74000332, 74000333, 74000334, 74000341, 74000342, 74000343],
+      "kiryat-hasharon": [74000115, 74000116, 74000117],
+      "galei-yam": [74000412, 74000413],
+      "agamim": [74000414],
+      "ramat-poleg": [74000532, 74000533, 74000534]
+    },
+    "withheld": ["merkaz-hair-tzafon-maarav", "merkaz-hair-tzafon-mizrach"]
+  },
+  "petahtikva": {
+    "verified": {
+      "em-hamoshavot-vatika": [79000122, 79000123],
+      "chen-hatzafon": [79000511, 79000512],
+      "kfar-avraham": [79000432, 79000433, 79000434],
+      "ein-ganim": [79000321, 79000322, 79000323, 79000324],
+      "kiryat-elazar": [79000431, 79000515],
+      "beilinson": [79000516],
+      "hadar-ganim": [79000521, 79000522],
+      "amishav": [79000523, 79000524],
+      "neve-oz": [79000131, 79000211]
+    },
+    "withheld": ["krol", "bat-ganim"]
+  },
+  "jerusalem": {
+    "verified": {
+      "jlm-geula": [30000825, 30000835, 30000836],
+      "jlm-east-talpiot": [30001351, 30001352, 30001353, 30001354, 30001355]
+    },
+    "withheld": ["jlm-nachlaot"]
+  },
+  "telaviv": {
+    "verified": {
+      "tlv-ramat-aviv-gimel": [50000121, 50000122, 50000123],
+      "tlv-ganei-tzahala": [50000223],
+      "tlv-tzahala": [50000224],
+      "tlv-neot-afeka-bet": [50000212],
+      "tlv-neot-afeka-alef": [50000214],
+      "tlv-new-north-north": [50000314, 50000413, 50000414, 50000415],
+      "tlv-old-north-north": [50000312, 50000313, 50000315, 50000316, 50000317, 50000321, 50000322, 50000323, 50000325, 50000326],
+      "tlv-kikar-hamedina": [50000421, 50000422, 50000423, 50000424, 50000427],
+      "tlv-new-north-south": [50000324, 50000431, 50000432, 50000433, 50000436],
+      "tlv-lev-hair": [50000345, 50000513, 50000515, 50000516, 50000517, 50000543, 50000544, 50000554, 50000555, 50000611],
+      "tlv-kiryat-shalom": [50000832, 50000833],
+      "tlv-neve-chen": [50000945, 50000946],
+      "tlv-kfar-shalem-west": [50000924, 50000942],
+      "tlv-nir-aviv": [50000944, 50000947],
+      "tlv-livne-yedidya": [50000937],
+      "tlv-yafo-dalet": [50000735, 50000746, 50000747],
+      "tlv-hadar-yosef": [50000215, 50000216],
+      "tlv-tzahalon": [50000723, 50000732, 50000733, 50000734]
+    },
+    "withheld": ["tlv-ramat-aviv", "tlv-kerem-hateimanim", "tlv-neve-shaanan", "tlv-yafo-gimel"]
+  },
+  "ramatgan": {
+    "verified": {
+      "rg-shikun-hamizrahi": [86000313, 86000314],
+      "rg-negba": [86000221, 86000222],
+      "rg-neve-yehoshua": [86000225, 86000324, 86000325],
+      "rg-haruzim": [86000122, 86000123],
+      "rg-merkaz-alef": [86000132, 86000133]
+    },
+    "withheld": ["rg-tel-ganim"]
+  },
+  "givatayim": {
+    "verified": {
+      "giv-halah": [63000021],
+      "giv-shikun-hevrat-hashmal": [63000044],
+      "giv-tel-ganim": [63000042, 63000043]
+    },
+    "withheld": ["giv-poalei-harakevet"]
+  },
+  "holon": {
+    "verified": {
+      "hol-green": [66000622, 66000623, 66000624],
+      "hol-neve-arazim": [66000225],
+      "hol-agrobank": [66000321, 66000322, 66000323, 66000324, 66000332],
+      "hol-kiryat-avoda": [66000331, 66000333, 66000334, 66000335]
+    },
+    "withheld": ["hol-shikun-vatikim"]
+  },
+  "batyam": {
+    "verified": {
+      "by-ramat-hanasi": [62000511, 62000512, 62000513, 62000514, 62000521, 62000522, 62000523],
+      "by-south-west": [62000215, 62000225, 62000226, 62000227],
+      "by-vatikim": [62000222, 62000223, 62000224, 62000311, 62000312, 62000313, 62000314, 62000315]
+    },
+    "withheld": []
+  },
+  "ramathasharon": {
+    "verified": {},
+    "withheld": ["rhs-morasha"]
+  },
+  "hodhasharon": {
+    "verified": {
+      "hod-hadar": [97000023, 97000024],
+      "hod-neve-hadar": [97000032]
+    },
+    "withheld": []
+  },
+  "rehovot": {
+    "verified": {
+      "rhv-neve-alon": [84000413, 84000414]
+    },
+    "withheld": ["rhv-rehovot-hahadasha", "rhv-azorei-weizmann"]
+  },
+  "beersheva": {
+    "verified": {
+      "bs-bet": [90000133, 90000512, 90000513],
+      "bs-hey": [90000431, 90000432, 90000433, 90000434, 90000511],
+      "bs-vav": [90000211, 90000212, 90000213, 90000214, 90000215, 90000216],
+      "bs-yud-alef": [90000221, 90000222, 90000223, 90000224, 90000225, 90000226],
+      "bs-neve-menachem": [90000234, 90000311, 90000312, 90000313, 90000314],
+      "bs-neve-noy": [90000412, 90000613]
+    },
+    "withheld": ["bs-ramot-harechess"]
+  }
+}

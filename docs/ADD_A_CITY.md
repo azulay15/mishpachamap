@@ -64,6 +64,9 @@ Flip the city's `status` to `"live"` in `lib/cities.ts`, commit, deploy.
 ## What still needs a human/agent (per city)
 
 - **`statOverrides`** (cities.ts) — boundary statistical areas.
+- **`police_areas.json`** — neighborhoods whose police areas were checked against
+  the CBS 2011 area map (police codes are 2011 statistical areas). Prefer this
+  over name matching; recheck an entry if its neighborhood's border changes.
 - **`CROSSWALKS[city]`** (crime.ts) — police areas whose names don't auto-match,
   plus city-center / commercial exclusions. Safety also **suppresses implausible
   rates** (police area ⊋ census neighborhood → denominator too small).

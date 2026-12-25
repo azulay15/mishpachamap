@@ -7,30 +7,116 @@
   "neighborhoods": {
     "bs-ramot": null,
     "bs-alef": null,
-    "bs-bet": null,
-    "bs-gimel": null,
-    "bs-dalet": null,
-    "bs-hey": null,
-    "bs-vav": null,
-    "bs-tet": null,
-    "bs-yud-alef": null,
-    "bs-neve-menachem": {
-      "name_he": "נווה מנחם (נחל עשן)",
-      "cases_2024_total": 441,
-      "cases_2024_person": 111,
-      "cases_2024_property": 101,
-      "per_1000_residents": 21,
-      "safety_score": 66,
-      "safety_rank": 1,
-      "safety_rank_of": 6,
+    "bs-bet": {
+      "name_he": "שכונה ב׳",
+      "cases_2024_total": 522,
+      "cases_2024_person": 101,
+      "cases_2024_property": 190,
+      "per_1000_residents": 47.8,
+      "safety_score": 40,
+      "safety_rank": 6,
+      "safety_rank_of": 9,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          90000133,
+          90000512,
+          90000513
+        ]
+      }
+    },
+    "bs-gimel": null,
+    "bs-dalet": null,
+    "bs-hey": {
+      "name_he": "שכונה ה׳",
+      "cases_2024_total": 858,
+      "cases_2024_person": 209,
+      "cases_2024_property": 247,
+      "per_1000_residents": 63.1,
+      "safety_score": 40,
+      "safety_rank": 9,
+      "safety_rank_of": 9,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          90000431,
+          90000432,
+          90000433,
+          90000434,
+          90000511
+        ]
+      }
+    },
+    "bs-vav": {
+      "name_he": "שכונה ו׳",
+      "cases_2024_total": 1322,
+      "cases_2024_person": 294,
+      "cases_2024_property": 355,
+      "per_1000_residents": 62,
+      "safety_score": 40,
+      "safety_rank": 8,
+      "safety_rank_of": 9,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          90000211,
+          90000212,
+          90000213,
+          90000214,
+          90000215,
+          90000216
+        ]
+      }
+    },
+    "bs-tet": null,
+    "bs-yud-alef": {
+      "name_he": "שכונה י״א",
+      "cases_2024_total": 712,
+      "cases_2024_person": 155,
+      "cases_2024_property": 233,
+      "per_1000_residents": 49.8,
+      "safety_score": 40,
+      "safety_rank": 7,
+      "safety_rank_of": 9,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          90000221,
+          90000222,
+          90000223,
+          90000224,
+          90000225,
+          90000226
+        ]
+      }
+    },
+    "bs-neve-menachem": {
+      "name_he": "נווה מנחם (נחל עשן)",
+      "cases_2024_total": 654,
+      "cases_2024_person": 143,
+      "cases_2024_property": 176,
+      "per_1000_residents": 31.2,
+      "safety_score": 50,
+      "safety_rank": 1,
+      "safety_rank_of": 9,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
           90000234,
+          90000311,
           90000312,
-          90000313
+          90000313,
+          90000314
         ]
       }
     },
@@ -41,8 +127,8 @@
       "cases_2024_property": 22,
       "per_1000_residents": 36.2,
       "safety_score": 42,
-      "safety_rank": 6,
-      "safety_rank_of": 6,
+      "safety_rank": 4,
+      "safety_rank_of": 9,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -54,18 +140,19 @@
     },
     "bs-neve-noy": {
       "name_he": "נווה נוי",
-      "cases_2024_total": 247,
-      "cases_2024_person": 63,
-      "cases_2024_property": 64,
-      "per_1000_residents": 30.3,
-      "safety_score": 51,
-      "safety_rank": 3,
-      "safety_rank_of": 6,
+      "cases_2024_total": 312,
+      "cases_2024_person": 68,
+      "cases_2024_property": 91,
+      "per_1000_residents": 38.3,
+      "safety_score": 40,
+      "safety_rank": 5,
+      "safety_rank_of": 9,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
+          90000412,
           90000613
         ]
       }
@@ -78,8 +165,8 @@
       "cases_2024_property": 50,
       "per_1000_residents": 33.6,
       "safety_score": 46,
-      "safety_rank": 4,
-      "safety_rank_of": 6,
+      "safety_rank": 2,
+      "safety_rank_of": 9,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -96,8 +183,8 @@
       "cases_2024_property": 233,
       "per_1000_residents": 34.4,
       "safety_score": 45,
-      "safety_rank": 5,
-      "safety_rank_of": 6,
+      "safety_rank": 3,
+      "safety_rank_of": 9,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -111,26 +198,6 @@
       }
     },
     "bs-merkaz-ezrahi": null,
-    "bs-ramot-harechess": {
-      "name_he": "רמות הרכס",
-      "cases_2024_total": 522,
-      "cases_2024_person": 106,
-      "cases_2024_property": 191,
-      "per_1000_residents": 23.5,
-      "safety_score": 62,
-      "safety_rank": 2,
-      "safety_rank_of": 6,
-      "source": {
-        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
-        "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
-        "police_areas": [
-          90000641,
-          90000642,
-          90000643,
-          90000644
-        ]
-      }
-    }
+    "bs-ramot-harechess": null
   }
 }

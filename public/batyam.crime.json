@@ -14,7 +14,7 @@
       "per_1000_residents": 5.6,
       "safety_score": 91,
       "safety_rank": 1,
-      "safety_rank_of": 5,
+      "safety_rank_of": 6,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -26,27 +26,49 @@
     },
     "by-ramat-hanasi": {
       "name_he": "רמת הנשיא",
-      "cases_2024_total": 582,
-      "cases_2024_person": 122,
-      "cases_2024_property": 251,
-      "per_1000_residents": 23.6,
-      "safety_score": 62,
-      "safety_rank": 3,
-      "safety_rank_of": 5,
+      "cases_2024_total": 766,
+      "cases_2024_person": 143,
+      "cases_2024_property": 328,
+      "per_1000_residents": 31.1,
+      "safety_score": 50,
+      "safety_rank": 2,
+      "safety_rank_of": 6,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
           62000511,
           62000512,
           62000513,
           62000514,
-          62000521
+          62000521,
+          62000522,
+          62000523
         ]
       }
     },
-    "by-south-west": null,
+    "by-south-west": {
+      "name_he": "דרום-מערב העיר",
+      "cases_2024_total": 618,
+      "cases_2024_person": 110,
+      "cases_2024_property": 224,
+      "per_1000_residents": 50.4,
+      "safety_score": 40,
+      "safety_rank": 6,
+      "safety_rank_of": 6,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          62000215,
+          62000225,
+          62000226,
+          62000227
+        ]
+      }
+    },
     "by-ramat-yosef": {
       "name_he": "רמת יוסף",
       "cases_2024_total": 383,
@@ -55,7 +77,7 @@
       "per_1000_residents": 45.2,
       "safety_score": 40,
       "safety_rank": 5,
-      "safety_rank_of": 5,
+      "safety_rank_of": 6,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -75,8 +97,8 @@
       "cases_2024_property": 144,
       "per_1000_residents": 37,
       "safety_score": 41,
-      "safety_rank": 4,
-      "safety_rank_of": 5,
+      "safety_rank": 3,
+      "safety_rank_of": 6,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -89,20 +111,26 @@
     },
     "by-vatikim": {
       "name_he": "ותיקים",
-      "cases_2024_total": 234,
-      "cases_2024_person": 42,
-      "cases_2024_property": 96,
-      "per_1000_residents": 8.9,
-      "safety_score": 86,
-      "safety_rank": 2,
-      "safety_rank_of": 5,
+      "cases_2024_total": 1039,
+      "cases_2024_person": 161,
+      "cases_2024_property": 397,
+      "per_1000_residents": 39.5,
+      "safety_score": 40,
+      "safety_rank": 4,
+      "safety_rank_of": 6,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
+          62000222,
+          62000223,
+          62000224,
           62000311,
-          62000312
+          62000312,
+          62000313,
+          62000314,
+          62000315
         ]
       }
     }
