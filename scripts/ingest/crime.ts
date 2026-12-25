@@ -11,6 +11,14 @@
  *   2. OVERRIDE map (CROSSWALKS) — for areas whose name doesn't match (old
  *      aliases like Modi'in's ספדיה/בוכמן/קייזר, or ambiguous ones like
  *      "מרכז העיר" / "עמידר" / "היקב"). An override to null excludes an area.
+ *   3. MAP-VERIFIED list (police_areas.json) — the police codes are CBS 2011
+ *      statistical areas, so a neighborhood can be matched by geometry instead
+ *      of by name. `verified` neighborhoods count exactly the areas listed
+ *      (each has ≥80% of its residents there, and together they cover ≥80% of
+ *      the neighborhood) and ignore 1 and 2. `withheld` ones were matched to
+ *      the wrong areas and can't be placed reliably, so they stay "no data".
+ *      Area boundaries: CBS "yishuv_stat11_demografy_18" geodatabase,
+ *      https://www.cbs.gov.il/he/Pages/geo-layers.aspx
  * Industrial/commercial areas (אזור תעשייה / מב"ת) and the city-wide bucket
  * (code 0 / no name) are excluded from residential safety.
  *
@@ -24,6 +32,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { CITIES } from "./cities";
+import policeAreas from "./police_areas.json";
+
+/** Neighborhoods whose police areas were checked against the CBS 2011 map. */
+const MAP_CHECKED: Record<string, { verified: Record<string, number[]>; withheld: string[] } | undefined> = policeAreas;
 
 /**
  * Per-city police-area → neighborhood overrides. Only areas that DON'T
@@ -339,6 +351,11 @@ async function main() {
     process.exit(1);
   }
   const override = CROSSWALKS[city.id] ?? {};
+  const checked = MAP_CHECKED[city.id] ?? { verified: {}, withheld: [] };
+  const withheld = new Set(checked.withheld);
+  // Area code → verified neighborhood.
+  const verifiedArea = new Map<number, string>();
+  for (const [id, codes] of Object.entries(checked.verified)) for (const c of codes) verifiedArea.set(c, id);
   const demoFile = city.demographicsOut ?? `${city.id}.demographics.json`;
   const outName = city.crimeOut ?? `${city.id}.crime.json`;
 
@@ -420,15 +437,27 @@ async function main() {
   for (const r of rows) {
     const code = num(r.StatisticAreaKod);
     if (code == null || code === 0) continue; // city-wide / unassigned
-    const nb = code in override ? override[code] : areaToNb.get(code);
-    if (nb == null) { if (!(code in override) && !isNonResidential(areaName.get(code) ?? "")) unmapped.add(code); continue; }
-    const a = agg.get(nb) ?? { total: 0, person: 0, property: 0, areas: new Set() };
-    a.total += 1;
     const gk = num(r.StatisticGroupKod);
-    if (isPerson(gk)) a.person += 1;
-    else if (isProperty(gk)) a.property += 1;
-    a.areas.add(code);
-    agg.set(nb, a);
+    const add = (id: string) => {
+      const a = agg.get(id) ?? { total: 0, person: 0, property: 0, areas: new Set<number>() };
+      a.total += 1;
+      if (isPerson(gk)) a.person += 1;
+      else if (isProperty(gk)) a.property += 1;
+      a.areas.add(code);
+      agg.set(id, a);
+    };
+    const verifiedNb = verifiedArea.get(code);
+    if (verifiedNb) add(verifiedNb);
+    const nb = code in override ? override[code] : areaToNb.get(code);
+    if (nb == null) {
+      if (!verifiedNb && !(code in override) && !isNonResidential(areaName.get(code) ?? "")) unmapped.add(code);
+      continue;
+    }
+    // Verified and withheld neighborhoods never take name-matched areas. An
+    // area can still count for a name-matched neighbor whose own border has
+    // not been checked yet.
+    if (nb in checked.verified || withheld.has(nb)) continue;
+    add(nb);
   }
   if (unmapped.size) {
     console.warn(`  ⚠ ${unmapped.size} area codes didn't match a neighborhood (skipped):`);
@@ -479,7 +508,7 @@ async function main() {
       source: {
         provider: "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         period: "2024",
-        note: "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        note: `reported cases; residential safety approx; commercial areas excluded; ${id in checked.verified ? "matched by the CBS 2011 area map" : "name-matched to the police area scheme"}`,
         police_areas: [...a.areas].sort(),
       },
     };

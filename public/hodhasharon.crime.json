@@ -13,8 +13,8 @@
       "cases_2024_property": 356,
       "per_1000_residents": 39.9,
       "safety_score": 40,
-      "safety_rank": 2,
-      "safety_rank_of": 2,
+      "safety_rank": 4,
+      "safety_rank_of": 4,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -30,8 +30,43 @@
     "hod-gil-amal": null,
     "hod-sharett": null,
     "hod-ramatayim": null,
-    "hod-hadar": null,
-    "hod-neve-hadar": null,
+    "hod-hadar": {
+      "name_he": "הדר",
+      "cases_2024_total": 297,
+      "cases_2024_person": 39,
+      "cases_2024_property": 135,
+      "per_1000_residents": 25.4,
+      "safety_score": 59,
+      "safety_rank": 1,
+      "safety_rank_of": 4,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          97000023,
+          97000024
+        ]
+      }
+    },
+    "hod-neve-hadar": {
+      "name_he": "נווה הדר",
+      "cases_2024_total": 142,
+      "cases_2024_person": 10,
+      "cases_2024_property": 68,
+      "per_1000_residents": 38.5,
+      "safety_score": 40,
+      "safety_rank": 3,
+      "safety_rank_of": 4,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          97000032
+        ]
+      }
+    },
     "hod-ramot-menachem": {
       "name_he": "רמות מנחם",
       "cases_2024_total": 182,
@@ -39,8 +74,8 @@
       "cases_2024_property": 100,
       "per_1000_residents": 36.6,
       "safety_score": 41,
-      "safety_rank": 1,
-      "safety_rank_of": 2,
+      "safety_rank": 2,
+      "safety_rank_of": 4,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",

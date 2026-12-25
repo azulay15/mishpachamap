@@ -16,8 +16,8 @@
       "cases_2024_property": 49,
       "per_1000_residents": 34,
       "safety_score": 46,
-      "safety_rank": 2,
-      "safety_rank_of": 3,
+      "safety_rank": 1,
+      "safety_rank_of": 2,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -27,46 +27,25 @@
         ]
       }
     },
-    "kiryat-giora": {
-      "name_he": "קריית גיורא",
-      "cases_2024_total": 472,
-      "cases_2024_person": 80,
-      "cases_2024_property": 148,
-      "per_1000_residents": 36.4,
-      "safety_score": 42,
-      "safety_rank": 3,
-      "safety_rank_of": 3,
+    "kiryat-giora": null,
+    "sakia": {
+      "name_he": "סקיא",
+      "cases_2024_total": 226,
+      "cases_2024_person": 29,
+      "cases_2024_property": 69,
+      "per_1000_residents": 50.7,
+      "safety_score": 40,
+      "safety_rank": 2,
+      "safety_rank_of": 2,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
-          24000002,
-          24000003,
-          24000008,
           24000012
         ]
       }
     },
-    "sakia": null,
-    "shchunot-dromiyot": {
-      "name_he": "השכונות הדרומיות",
-      "cases_2024_total": 204,
-      "cases_2024_person": 55,
-      "cases_2024_property": 54,
-      "per_1000_residents": 33.4,
-      "safety_score": 47,
-      "safety_rank": 1,
-      "safety_rank_of": 3,
-      "source": {
-        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
-        "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
-        "police_areas": [
-          24000004,
-          24000005
-        ]
-      }
-    }
+    "shchunot-dromiyot": null
   }
 }

@@ -5,7 +5,26 @@
     "locality": 5000
   },
   "neighborhoods": {
-    "tlv-ramat-aviv-gimel": null,
+    "tlv-ramat-aviv-gimel": {
+      "name_he": "רמת אביב ג׳",
+      "cases_2024_total": 306,
+      "cases_2024_person": 24,
+      "cases_2024_property": 171,
+      "per_1000_residents": 24.7,
+      "safety_score": 61,
+      "safety_rank": 5,
+      "safety_rank_of": 36,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          50000121,
+          50000122,
+          50000123
+        ]
+      }
+    },
     "tlv-kochav-hatzafon": {
       "name_he": "כוכב הצפון",
       "cases_2024_total": 197,
@@ -13,8 +32,8 @@
       "cases_2024_property": 112,
       "per_1000_residents": 35.1,
       "safety_score": 44,
-      "safety_rank": 19,
-      "safety_rank_of": 30,
+      "safety_rank": 17,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -31,8 +50,8 @@
       "cases_2024_property": 245,
       "per_1000_residents": 33.2,
       "safety_score": 47,
-      "safety_rank": 18,
-      "safety_rank_of": 30,
+      "safety_rank": 16,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -44,26 +63,7 @@
         ]
       }
     },
-    "tlv-ramat-aviv": {
-      "name_he": "רמת אביב",
-      "cases_2024_total": 302,
-      "cases_2024_person": 25,
-      "cases_2024_property": 170,
-      "per_1000_residents": 25.8,
-      "safety_score": 59,
-      "safety_rank": 11,
-      "safety_rank_of": 30,
-      "source": {
-        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
-        "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
-        "police_areas": [
-          50000121,
-          50000122,
-          50000123
-        ]
-      }
-    },
+    "tlv-ramat-aviv": null,
     "tlv-nofei-yam": null,
     "tlv-tochnit-lamed": {
       "name_he": "תכנית ל׳",
@@ -72,8 +72,8 @@
       "cases_2024_property": 148,
       "per_1000_residents": 35.3,
       "safety_score": 43,
-      "safety_rank": 20,
-      "safety_rank_of": 30,
+      "safety_rank": 18,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -90,8 +90,8 @@
       "cases_2024_property": 221,
       "per_1000_residents": 38.8,
       "safety_score": 40,
-      "safety_rank": 24,
-      "safety_rank_of": 30,
+      "safety_rank": 22,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -109,8 +109,8 @@
       "cases_2024_property": 32,
       "per_1000_residents": 14.6,
       "safety_score": 77,
-      "safety_rank": 3,
-      "safety_rank_of": 30,
+      "safety_rank": 1,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -122,40 +122,56 @@
     },
     "tlv-ganei-tzahala": {
       "name_he": "גני צהלה",
-      "cases_2024_total": 207,
-      "cases_2024_person": 25,
-      "cases_2024_property": 91,
-      "per_1000_residents": 37.7,
-      "safety_score": 40,
-      "safety_rank": 22,
-      "safety_rank_of": 30,
+      "cases_2024_total": 150,
+      "cases_2024_person": 16,
+      "cases_2024_property": 68,
+      "per_1000_residents": 27.3,
+      "safety_score": 56,
+      "safety_rank": 8,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
-          50000223,
+          50000223
+        ]
+      }
+    },
+    "tlv-tzahala": {
+      "name_he": "צהלה",
+      "cases_2024_total": 52,
+      "cases_2024_person": 6,
+      "cases_2024_property": 23,
+      "per_1000_residents": 22.9,
+      "safety_score": 63,
+      "safety_rank": 4,
+      "safety_rank_of": 36,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
           50000224
         ]
       }
     },
-    "tlv-tzahala": null,
     "tlv-tel-baruch": null,
     "tlv-neot-afeka-bet": {
       "name_he": "נאות אפקה ב׳",
-      "cases_2024_total": 325,
-      "cases_2024_person": 35,
-      "cases_2024_property": 160,
-      "per_1000_residents": 62,
-      "safety_score": 40,
-      "safety_rank": 29,
-      "safety_rank_of": 30,
+      "cases_2024_total": 162,
+      "cases_2024_person": 11,
+      "cases_2024_property": 92,
+      "per_1000_residents": 30.9,
+      "safety_score": 51,
+      "safety_rank": 13,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
-          50000131
+          50000212
         ]
       }
     },
@@ -166,8 +182,8 @@
       "cases_2024_property": 62,
       "per_1000_residents": 28.4,
       "safety_score": 54,
-      "safety_rank": 14,
-      "safety_rank_of": 30,
+      "safety_rank": 9,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -177,7 +193,24 @@
         ]
       }
     },
-    "tlv-neot-afeka-alef": null,
+    "tlv-neot-afeka-alef": {
+      "name_he": "נאות אפקה א׳",
+      "cases_2024_total": 152,
+      "cases_2024_person": 9,
+      "cases_2024_property": 92,
+      "per_1000_residents": 51.4,
+      "safety_score": 40,
+      "safety_rank": 31,
+      "safety_rank_of": 36,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          50000214
+        ]
+      }
+    },
     "tlv-tel-baruch-north": {
       "name_he": "תל ברוך צפון",
       "cases_2024_total": 126,
@@ -185,8 +218,8 @@
       "cases_2024_property": 61,
       "per_1000_residents": 21.3,
       "safety_score": 66,
-      "safety_rank": 5,
-      "safety_rank_of": 30,
+      "safety_rank": 3,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -196,68 +229,149 @@
         ]
       }
     },
-    "tlv-new-north-north": null,
-    "tlv-old-north-north": null,
-    "tlv-park-tzameret": null,
-    "tlv-kikar-hamedina": null,
-    "tlv-old-north-south": null,
-    "tlv-new-north-south": null,
-    "tlv-lev-hair": null,
-    "tlv-kerem-hateimanim": {
-      "name_he": "כרם התימנים",
-      "cases_2024_total": 201,
-      "cases_2024_person": 30,
-      "cases_2024_property": 102,
-      "per_1000_residents": 27.5,
-      "safety_score": 56,
-      "safety_rank": 12,
-      "safety_rank_of": 30,
+    "tlv-new-north-north": {
+      "name_he": "הצפון החדש (צפון)",
+      "cases_2024_total": 607,
+      "cases_2024_person": 43,
+      "cases_2024_property": 373,
+      "per_1000_residents": 38.8,
+      "safety_score": 40,
+      "safety_rank": 23,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
-          50000523
+          50000314,
+          50000413,
+          50000414,
+          50000415
         ]
       }
     },
+    "tlv-old-north-north": {
+      "name_he": "הצפון הישן (צפון)",
+      "cases_2024_total": 1282,
+      "cases_2024_person": 130,
+      "cases_2024_property": 757,
+      "per_1000_residents": 50.2,
+      "safety_score": 40,
+      "safety_rank": 30,
+      "safety_rank_of": 36,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          50000312,
+          50000313,
+          50000315,
+          50000316,
+          50000317,
+          50000321,
+          50000322,
+          50000323,
+          50000325,
+          50000326
+        ]
+      }
+    },
+    "tlv-park-tzameret": null,
+    "tlv-kikar-hamedina": {
+      "name_he": "כיכר המדינה",
+      "cases_2024_total": 623,
+      "cases_2024_person": 46,
+      "cases_2024_property": 371,
+      "per_1000_residents": 41.6,
+      "safety_score": 40,
+      "safety_rank": 25,
+      "safety_rank_of": 36,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          50000421,
+          50000422,
+          50000423,
+          50000424,
+          50000427
+        ]
+      }
+    },
+    "tlv-old-north-south": null,
+    "tlv-new-north-south": {
+      "name_he": "הצפון החדש (דרום)",
+      "cases_2024_total": 733,
+      "cases_2024_person": 66,
+      "cases_2024_property": 448,
+      "per_1000_residents": 40.3,
+      "safety_score": 40,
+      "safety_rank": 24,
+      "safety_rank_of": 36,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          50000324,
+          50000431,
+          50000432,
+          50000433,
+          50000436
+        ]
+      }
+    },
+    "tlv-lev-hair": {
+      "name_he": "לב העיר",
+      "cases_2024_total": 1646,
+      "cases_2024_person": 124,
+      "cases_2024_property": 1064,
+      "per_1000_residents": 66,
+      "safety_score": 40,
+      "safety_rank": 36,
+      "safety_rank_of": 36,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          50000345,
+          50000513,
+          50000515,
+          50000516,
+          50000517,
+          50000543,
+          50000544,
+          50000554,
+          50000555,
+          50000611
+        ]
+      }
+    },
+    "tlv-kerem-hateimanim": null,
     "tlv-montefiore": null,
     "tlv-ganei-sarona": null,
-    "tlv-neve-shaanan": {
-      "name_he": "נווה שאנן",
-      "cases_2024_total": 671,
-      "cases_2024_person": 86,
-      "cases_2024_property": 358,
-      "per_1000_residents": 49.7,
-      "safety_score": 40,
-      "safety_rank": 27,
-      "safety_rank_of": 30,
-      "source": {
-        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
-        "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
-        "police_areas": [
-          50000814
-        ]
-      }
-    },
+    "tlv-neve-shaanan": null,
     "tlv-florentin": null,
     "tlv-shapira": null,
     "tlv-kiryat-shalom": {
       "name_he": "קריית שלום",
-      "cases_2024_total": 213,
-      "cases_2024_person": 29,
-      "cases_2024_property": 111,
-      "per_1000_residents": 21.8,
-      "safety_score": 65,
-      "safety_rank": 7,
-      "safety_rank_of": 30,
+      "cases_2024_total": 485,
+      "cases_2024_person": 75,
+      "cases_2024_property": 227,
+      "per_1000_residents": 49.7,
+      "safety_score": 40,
+      "safety_rank": 29,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
-          50000832
+          50000832,
+          50000833
         ]
       }
     },
@@ -269,8 +383,8 @@
       "cases_2024_property": 193,
       "per_1000_residents": 30.8,
       "safety_score": 51,
-      "safety_rank": 16,
-      "safety_rank_of": 30,
+      "safety_rank": 12,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -290,8 +404,8 @@
       "cases_2024_property": 78,
       "per_1000_residents": 16.8,
       "safety_score": 73,
-      "safety_rank": 4,
-      "safety_rank_of": 30,
+      "safety_rank": 2,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -309,8 +423,8 @@
       "cases_2024_property": 39,
       "per_1000_residents": 32,
       "safety_score": 49,
-      "safety_rank": 17,
-      "safety_rank_of": 30,
+      "safety_rank": 14,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -328,8 +442,8 @@
       "cases_2024_property": 313,
       "per_1000_residents": 57.6,
       "safety_score": 40,
-      "safety_rank": 28,
-      "safety_rank_of": 30,
+      "safety_rank": 32,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -343,18 +457,19 @@
     },
     "tlv-neve-chen": {
       "name_he": "נווה חן",
-      "cases_2024_total": 136,
-      "cases_2024_person": 23,
-      "cases_2024_property": 59,
-      "per_1000_residents": 23.4,
-      "safety_score": 62,
-      "safety_rank": 8,
-      "safety_rank_of": 30,
+      "cases_2024_total": 206,
+      "cases_2024_person": 32,
+      "cases_2024_property": 90,
+      "per_1000_residents": 35.5,
+      "safety_score": 43,
+      "safety_rank": 19,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
+          50000945,
           50000946
         ]
       }
@@ -366,8 +481,8 @@
       "cases_2024_property": 41,
       "per_1000_residents": 47.9,
       "safety_score": 40,
-      "safety_rank": 26,
-      "safety_rank_of": 30,
+      "safety_rank": 28,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -377,7 +492,25 @@
         ]
       }
     },
-    "tlv-kfar-shalem-west": null,
+    "tlv-kfar-shalem-west": {
+      "name_he": "כפר שלם מערב",
+      "cases_2024_total": 192,
+      "cases_2024_person": 30,
+      "cases_2024_property": 58,
+      "per_1000_residents": 30,
+      "safety_score": 52,
+      "safety_rank": 11,
+      "safety_rank_of": 36,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          50000924,
+          50000942
+        ]
+      }
+    },
     "tlv-neve-kfir": {
       "name_he": "נווה כפיר",
       "cases_2024_total": 151,
@@ -385,8 +518,8 @@
       "cases_2024_property": 54,
       "per_1000_residents": 30,
       "safety_score": 52,
-      "safety_rank": 15,
-      "safety_rank_of": 30,
+      "safety_rank": 10,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -398,24 +531,42 @@
     },
     "tlv-nir-aviv": {
       "name_he": "ניר אביב",
-      "cases_2024_total": 115,
-      "cases_2024_person": 21,
-      "cases_2024_property": 41,
-      "per_1000_residents": 13.8,
-      "safety_score": 78,
-      "safety_rank": 2,
-      "safety_rank_of": 30,
+      "cases_2024_total": 221,
+      "cases_2024_person": 34,
+      "cases_2024_property": 91,
+      "per_1000_residents": 26.5,
+      "safety_score": 58,
+      "safety_rank": 7,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
+          50000944,
           50000947
         ]
       }
     },
     "tlv-haargazim": null,
-    "tlv-livne-yedidya": null,
+    "tlv-livne-yedidya": {
+      "name_he": "לבנה וידידיה",
+      "cases_2024_total": 213,
+      "cases_2024_person": 34,
+      "cases_2024_property": 67,
+      "per_1000_residents": 44.3,
+      "safety_score": 40,
+      "safety_rank": 27,
+      "safety_rank_of": 36,
+      "source": {
+        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
+        "period": "2024",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
+        "police_areas": [
+          50000937
+        ]
+      }
+    },
     "tlv-ramat-hahayal": {
       "name_he": "רמת החייל",
       "cases_2024_total": 172,
@@ -423,8 +574,8 @@
       "cases_2024_property": 84,
       "per_1000_residents": 35.6,
       "safety_score": 43,
-      "safety_rank": 21,
-      "safety_rank_of": 30,
+      "safety_rank": 20,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -436,19 +587,21 @@
     },
     "tlv-yafo-dalet": {
       "name_he": "יפו ד׳ (גבעת התמרים)",
-      "cases_2024_total": 192,
-      "cases_2024_person": 28,
-      "cases_2024_property": 66,
-      "per_1000_residents": 21.8,
-      "safety_score": 65,
-      "safety_rank": 6,
-      "safety_rank_of": 30,
+      "cases_2024_total": 563,
+      "cases_2024_person": 84,
+      "cases_2024_property": 166,
+      "per_1000_residents": 64,
+      "safety_score": 40,
+      "safety_rank": 35,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
-          50000736
+          50000735,
+          50000746,
+          50000747
         ]
       }
     },
@@ -459,8 +612,8 @@
       "cases_2024_property": 62,
       "per_1000_residents": 41.9,
       "safety_score": 40,
-      "safety_rank": 25,
-      "safety_rank_of": 30,
+      "safety_rank": 26,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -472,18 +625,19 @@
     },
     "tlv-hadar-yosef": {
       "name_he": "הדר יוסף",
-      "cases_2024_total": 104,
-      "cases_2024_person": 17,
-      "cases_2024_property": 58,
-      "per_1000_residents": 12.3,
-      "safety_score": 80,
-      "safety_rank": 1,
-      "safety_rank_of": 30,
+      "cases_2024_total": 280,
+      "cases_2024_person": 28,
+      "cases_2024_property": 144,
+      "per_1000_residents": 33.1,
+      "safety_score": 47,
+      "safety_rank": 15,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
+          50000215,
           50000216
         ]
       }
@@ -498,8 +652,8 @@
       "cases_2024_property": 79,
       "per_1000_residents": 38.5,
       "safety_score": 40,
-      "safety_rank": 23,
-      "safety_rank_of": 30,
+      "safety_rank": 21,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -518,8 +672,8 @@
       "cases_2024_property": 81,
       "per_1000_residents": 25.7,
       "safety_score": 59,
-      "safety_rank": 10,
-      "safety_rank_of": 30,
+      "safety_rank": 6,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
@@ -531,39 +685,24 @@
       }
     },
     "tlv-tel-kabir": null,
-    "tlv-yafo-gimel": {
-      "name_he": "יפו ג׳ ונווה גולן",
-      "cases_2024_total": 191,
-      "cases_2024_person": 33,
-      "cases_2024_property": 59,
-      "per_1000_residents": 27.6,
-      "safety_score": 56,
-      "safety_rank": 13,
-      "safety_rank_of": 30,
-      "source": {
-        "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
-        "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
-        "police_areas": [
-          50000735
-        ]
-      }
-    },
+    "tlv-yafo-gimel": null,
     "tlv-ajami": null,
     "tlv-tzahalon": {
       "name_he": "צהלון ושיכוני חיסכון",
-      "cases_2024_total": 324,
-      "cases_2024_person": 47,
-      "cases_2024_property": 118,
-      "per_1000_residents": 25.3,
-      "safety_score": 60,
-      "safety_rank": 9,
-      "safety_rank_of": 30,
+      "cases_2024_total": 748,
+      "cases_2024_person": 114,
+      "cases_2024_property": 255,
+      "per_1000_residents": 58.3,
+      "safety_score": 40,
+      "safety_rank": 33,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
-        "note": "reported cases; residential safety approx; commercial areas excluded; name-matched to the police area scheme",
+        "note": "reported cases; residential safety approx; commercial areas excluded; matched by the CBS 2011 area map",
         "police_areas": [
+          50000723,
+          50000732,
           50000733,
           50000734
         ]
@@ -577,8 +716,8 @@
       "cases_2024_property": 274,
       "per_1000_residents": 63.5,
       "safety_score": 40,
-      "safety_rank": 30,
-      "safety_rank_of": 30,
+      "safety_rank": 34,
+      "safety_rank_of": 36,
       "source": {
         "provider": "Israel Police crime_records_data (data.gov.il 5fc13c50)",
         "period": "2024",
