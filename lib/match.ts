@@ -27,10 +27,6 @@ export type NeighborhoodFacts = {
   quietScore: number;
   /** GreenScore 0-100, from neighborhood_metrics.green_score. */
   greenScore: number;
-  /** Meters to nearest GF venue (null if no celiac POIs nearby). */
-  celiacDistance: number | null;
-  /** Count of GF venues within ~1km (proxy for "is this a celiac-friendly area"). */
-  celiacDensity: number;
 };
 
 /** The features users can mark as must / nice in onboarding.
@@ -44,8 +40,11 @@ export const FEATURES: readonly string[] = [
   "שקט",
   "תחבורה ציבורית",
   "GreenScore גבוה",
-  "Celiac-Friendly",
 ];
+
+/** Removed from FEATURES: its places were made up. Profiles saved before that
+ *  may still carry it, so it is ignored rather than scored as "unknown". */
+const RETIRED_FEATURE = "Celiac-Friendly";
 
 /** Score a meters-distance against a "walkable" target (e.g. 400m = perfect). */
 function distanceScore(meters: number | null, perfectMeters: number, awfulMeters: number): number {
@@ -97,7 +96,6 @@ function featureScore(label: string, facts: NeighborhoodFacts): number {
     case "שקט":                   return facts.quietScore / 100;
     case "תחבורה ציבורית":        return distanceScore(facts.transitMeters, 500, 2000);
     case "GreenScore גבוה":      return facts.greenScore / 100;
-    case "Celiac-Friendly":      return distanceScore(facts.celiacDistance, 500, 2000);
     default:                      return 0.5;
   }
 }
@@ -113,17 +111,13 @@ const NICE_WEIGHT = 5;
  *   - Each feature in `persona.must` contributes 15 weight.
  *   - Each feature in `persona.nice` contributes 5 weight.
  *   - Features in neither don't appear in the breakdown.
- *   - If `persona.celiacInFamily` is true, Celiac-Friendly is auto-promoted to
- *     a must (founder's edge: dietary safety is non-negotiable for celiac
- *     households).
  *
  * Dedup: if the same label is in both must and nice, must wins. Weights are
  * renormalized to total 100.
  */
 export function breakdownFor(facts: NeighborhoodFacts, persona: Persona): MatchBreakdownRow[] {
-  const mustSet = new Set(persona.must);
-  if (persona.celiacInFamily) mustSet.add("Celiac-Friendly");
-  const niceSet = new Set(persona.nice.filter((n) => !mustSet.has(n)));
+  const mustSet = new Set(persona.must.filter((f) => f !== RETIRED_FEATURE));
+  const niceSet = new Set(persona.nice.filter((f) => f !== RETIRED_FEATURE && !mustSet.has(f)));
 
   const components: Array<{ label: string; weight: number; rawScore: number }> = [
     { label: "תקציב", weight: BUDGET_WEIGHT, rawScore: budgetScore(facts, persona) },

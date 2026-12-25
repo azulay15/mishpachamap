@@ -174,36 +174,6 @@ export function OnboardingForm() {
             </div>
           </Field>
 
-          <Field label="צורך תזונתי">
-            <label
-              style={{
-                display: "flex",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: 10,
-                padding: "10px 12px",
-                border: "1px solid var(--stroke-medium)",
-                borderRadius: 6,
-                cursor: "pointer",
-                background: persona.celiacInFamily ? "rgba(212,90,138,0.06)" : "#fff",
-                borderColor: persona.celiacInFamily ? "var(--layer-celiac)" : "var(--stroke-medium)",
-              }}
-            >
-              <input
-                type="checkbox"
-                checked={!!persona.celiacInFamily}
-                onChange={(e) => setPersona({ ...persona, celiacInFamily: e.target.checked })}
-                style={{ width: 18, height: 18, accentColor: "var(--layer-celiac)" }}
-              />
-              <MMIcon name="gluten" size={16} color="var(--layer-celiac)" />
-              <span style={{ fontSize: 13, fontWeight: 600 }}>
-                בן משפחה עם צליאק
-              </span>
-              <span style={{ fontSize: 12, color: "var(--grey-500)", flex: "1 1 200px" }}>
-                מקדם שכונות עם מסעדות ומאפיות ללא גלוטן בטווח הליכה
-              </span>
-            </label>
-          </Field>
           </>)}
 
           {show(1) && (<>

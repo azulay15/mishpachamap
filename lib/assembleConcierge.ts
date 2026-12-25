@@ -9,7 +9,7 @@ import type { ConciergeData } from "@/components/ConciergeScreen";
 import { breakdownFor, totalScore, type NeighborhoodFacts } from "@/lib/match";
 import { PERSONA_DEFAULT } from "@/lib/persona";
 import { loadNeighborhoodFeatures, centroidOf, type NeighborhoodFeatureCollection } from "@/lib/geoData";
-import { loadDemographics, loadSafety, loadSchools, loadTransitStops, loadEnvironment, loadPrices, loadMarket, loadStaticPois, type StaticSchool } from "@/lib/staticData";
+import { loadDemographics, loadSafety, loadSchools, loadTransitStops, loadEnvironment, loadPrices, loadMarket, loadStaticPois, loadPreschools, type Preschool, type StaticSchool } from "@/lib/staticData";
 import { defaultCity, type City } from "@/lib/cities";
 
 type NeighborhoodRow = {
@@ -110,32 +110,64 @@ export async function fetchConciergeData(
     sb.from("neighborhood_election_results").select("neighborhood, election, party, votes, pct").in("neighborhood", ids),
   ]);
 
-  const poisInCity = ((pois ?? []) as POIDB[]).filter((p) => p.point && inBbox(p.point.coordinates as [number, number], bbox));
+  const poisInCity = ((pois ?? []) as POIDB[]).filter((p) => p.point && !isSyntheticPoi(p.meta) && inBbox(p.point.coordinates as [number, number], bbox));
 
-  // Everyday places from the city's static OpenStreetMap file fill in whatever
-  // place types the DB doesn't hold for this city (the DB only covers Modi'in;
-  // a type it does cover is left to it, so nothing shows twice).
-  const dbTypes = new Set(poisInCity.map((p) => p.type));
-  const staticPois: POIDB[] = loadStaticPois(city)
-    .filter((p) => !dbTypes.has(p.type))
-    .map((p) => ({
-      id: p.id,
-      type: p.type,
-      name_he: p.name,
-      point: { type: "Point", coordinates: [p.lon, p.lat] },
-      meta: null,
-    }));
+  // Kindergartens and daycare centres come from the Ministry of Education; every
+  // other everyday place from the city's static OpenStreetMap file. The DB only
+  // adds the place types neither of them holds (train stations), so its thin
+  // early list never hides the full one and nothing shows twice.
+  const preschools = preschoolPois(loadPreschools(city));
+  const staticPois: POIDB[] = [
+    ...loadStaticPois(city)
+      .filter((p) => p.type !== "preschool" || preschools.length === 0)
+      .map((p) => ({
+        id: p.id,
+        type: p.type,
+        name_he: p.name,
+        point: { type: "Point" as const, coordinates: [p.lon, p.lat] },
+        meta: null,
+      })),
+    ...preschools,
+  ];
+  const staticTypes = new Set(staticPois.map((p) => p.type));
 
   return assemble({
     city,
     geoFeatures,
     nb: (nb ?? []) as NeighborhoodRow[],
     metrics: (metrics ?? []) as MetricsRow[],
-    pois: [...poisInCity, ...staticPois],
+    pois: [...poisInCity.filter((p) => !staticTypes.has(p.type)), ...staticPois],
     listings: (listings ?? []) as ListingDB[],
     elections: (elections ?? []) as ElectionRow[],
     parties: (parties ?? []) as PartyRow[],
     electionResults: (electionResults ?? []) as ResultRow[],
+  });
+}
+
+/** Rows made up by the early seed scripts. Never shown and never scored. */
+export function isSyntheticPoi(meta: Record<string, unknown> | null): boolean {
+  return meta?.source === "synthetic-v1";
+}
+
+/** One map point per address: a building often holds several kindergartens. */
+export function preschoolPois(list: Preschool[]): POIDB[] {
+  const byPlace = new Map<string, Preschool[]>();
+  for (const p of list) {
+    const key = `${p.lon},${p.lat}`;
+    const at = byPlace.get(key);
+    if (at) at.push(p);
+    else byPlace.set(key, [p]);
+  }
+  return [...byPlace.values()].map((group) => {
+    const names = group.slice(0, 3).map((p) => p.name).join(", ");
+    const more = group.length - 3;
+    return {
+      id: `preschool-${group[0].semel}`,
+      type: "preschool",
+      name_he: more > 0 ? `${names} ועוד ${more}` : names,
+      point: { type: "Point", coordinates: [group[0].lon, group[0].lat] },
+      meta: null,
+    };
   });
 }
 
@@ -233,8 +265,6 @@ function assemble(input: {
       const photo_page_url = typeof meta.photo_page_url === "string" ? (meta.photo_page_url as string) : null;
       const photo_license = typeof meta.photo_license === "string" ? (meta.photo_license as string) : null;
       const photo_artist = typeof meta.photo_artist === "string" ? (meta.photo_artist as string) : null;
-      const has_shade = meta.has_shade === true ? true : null;
-      const modern_equipment = meta.modern_equipment === true ? true : null;
       return {
         type: "Feature" as const,
         geometry: p.point,
@@ -247,8 +277,6 @@ function assemble(input: {
           photo_page_url,
           photo_license,
           photo_artist,
-          has_shade,
-          modern_equipment,
         },
       };
     });
@@ -317,8 +345,6 @@ function assemble(input: {
       transitMeters: minOrNull(nearestPOIMeters(n.center, input.pois, "transit"), nearestStopMeters(n.center, busStops)),
       quietScore: n.quietScore,
       greenScore: n.greenScore,
-      celiacDistance: nearestPOIMeters(n.center, input.pois, "celiac"),
-      celiacDensity: poisWithinMeters(n.center, input.pois, "celiac", 1000),
     };
     const breakdown = breakdownFor(facts, persona);
     const score = Math.min(99, totalScore(breakdown));
@@ -379,13 +405,6 @@ function assemble(input: {
         id: `school-${s.semel}`,
         type: "school" as never,
         name_he: s.name_he,
-        photo_url: null,
-        photo_title: null,
-        photo_page_url: null,
-        photo_license: null,
-        photo_artist: null,
-        has_shade: null,
-        modern_equipment: null,
       },
     }));
 
@@ -398,13 +417,6 @@ function assemble(input: {
       id: `busstop-${s.code}`,
       type: "transit" as never,
       name_he: s.name,
-      photo_url: null,
-      photo_title: null,
-      photo_page_url: null,
-      photo_license: null,
-      photo_artist: null,
-      has_shade: null,
-      modern_equipment: null,
     },
   }));
 
@@ -442,20 +454,6 @@ function nearestPOIMeters(
     if (best == null || d < best) best = d;
   }
   return best;
-}
-
-function poisWithinMeters(
-  from: [number, number],
-  pois: POIDB[],
-  type: string,
-  meters: number,
-): number {
-  let count = 0;
-  for (const p of pois) {
-    if (p.type !== type || !p.point) continue;
-    if (haversineMeters(from, p.point.coordinates as [number, number]) <= meters) count++;
-  }
-  return count;
 }
 
 function minOrNull(a: number | null, b: number | null): number | null {

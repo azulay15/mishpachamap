@@ -11,9 +11,6 @@ export type Persona = {
   rooms: { min: number; max: number };
   must: string[];
   nice: string[];
-  /** Dietary: family member with Celiac disease. Flips the celiac proximity
-   *  signal from "ignored" to a real component in the match score. */
-  celiacInFamily?: boolean;
 };
 
 export const PERSONA_DEFAULT: Persona = {

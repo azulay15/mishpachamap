@@ -81,7 +81,7 @@ export function WelcomeCard() {
           ברוכים הבאים להנחלה
         </strong>
         <p style={{ margin: 0, fontSize: 12, color: "var(--grey-700)", lineHeight: "18px" }}>
-          הגדירו פרופיל משפחה וקבלו ציוני התאמה אמיתיים לכל שכונה — תקציב, גודל משפחה, צרכים תזונתיים ועוד.
+          הגדירו פרופיל משפחה וקבלו ציוני התאמה אמיתיים לכל שכונה — תקציב, גודל משפחה ומה שחשוב לכם.
         </p>
         <div style={{ display: "flex", gap: 6, marginTop: 10 }}>
           <button

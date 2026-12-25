@@ -1,5 +1,5 @@
 /**
- * The 8 toggleable map layers. Order matches the handoff layer-pills row.
+ * The toggleable map layers. Order matches the handoff layer-pills row.
  * `color` is a CSS variable from styles/mishpachamap.css.
  */
 export type LayerId =
@@ -11,7 +11,6 @@ export type LayerId =
   | "transit"
   | "community"
   | "greenscore"
-  | "celiac"
   | "playground"
   | "elections";
 
@@ -39,12 +38,11 @@ export type Layer = {
  */
 export const LAYERS: Layer[] = [
   { id: "school",     he: "בתי ספר",         en: "Schools",    color: "var(--layer-school)",     kind: "poi",     icon: "school" },
-  { id: "preschool",  he: "גני ילדים",       en: "Preschools", color: "var(--layer-preschool)",  kind: "poi",     icon: "kid" },
+  { id: "preschool",  he: "גנים ומעונות",    en: "Preschools", color: "var(--layer-preschool)",  kind: "poi",     icon: "kid" },
   { id: "park",       he: "פארקים וגינות",   en: "Parks",      color: "var(--layer-park)",       kind: "poi",     icon: "tree" },
   { id: "shop",       he: "קניות ומרכולים",  en: "Shops",      color: "var(--layer-shop)",       kind: "poi",     icon: "cart" },
   { id: "transit",    he: "תחבורה",          en: "Transit",    color: "var(--layer-transit)",    kind: "poi",     icon: "bus" },
   { id: "community",  he: "בתי כנסת וקהילה", en: "Community",  color: "var(--layer-community)",  kind: "poi",     icon: "people" },
-  { id: "celiac",     he: "ללא גלוטן",         en: "Celiac",     color: "var(--layer-celiac)",     kind: "poi",     icon: "gluten" },
   { id: "playground", he: "מתקני משחק",         en: "Playgrounds", color: "var(--layer-playground)", kind: "poi",     icon: "kid" },
   { id: "elections",  he: "הצבעה (כנסת)",       en: "Vote",        color: "var(--grey-700)",         kind: "score",   icon: "scroll" },
 ];

@@ -10,7 +10,7 @@ import {
   School, Baby, Trees, Leaf, ShoppingCart, Bus, UsersRound, Tag, Home,
   GitCompare, Send, MessageCircle, Zap, Info, List, Grid, Calendar, TrendingUp,
   Ruler, Bed, Sprout, Car, ArrowLeft, ExternalLink, Globe, Menu, MoreHorizontal,
-  Bell, Shield, WheatOff, GripVertical, Navigation, ScrollText,
+  Bell, Shield, GripVertical, Navigation, ScrollText,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -65,7 +65,6 @@ const MAP: Record<string, LucideIcon> = {
   more: MoreHorizontal,
   bell: Bell,
   shield: Shield,
-  gluten: WheatOff,
   drag: GripVertical,
   directions: Navigation,
   scroll: ScrollText,

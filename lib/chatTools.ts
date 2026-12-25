@@ -3,6 +3,7 @@ import { adminSupabase } from "./supabase";
 import { breakdownFor, type NeighborhoodFacts } from "./match";
 import type { Persona } from "./persona";
 import { PERSONA_DEFAULT } from "./persona";
+import { loadSchools, loadStaticPois, loadTransitStops } from "./staticData";
 
 /** Tool schemas exposed to Claude. The model decides when to call them based
  *  on user intent. Names + descriptions are the model's only docs — keep them
@@ -12,7 +13,7 @@ export const TOOLS: Tool[] = [
     name: "query_neighborhoods",
     description:
       "Search Modi'in neighborhoods by structured filters. Use this when the user asks for neighborhoods matching criteria " +
-      "like a budget range, walking distance to schools, having parks/Celiac venues nearby, or matching a family-type label. " +
+      "like a budget range, walking distance to schools, having parks nearby, or matching a family-type label. " +
       "Returns up to 7 neighborhoods sorted by best match for the current persona.",
     input_schema: {
       type: "object",
@@ -25,10 +26,6 @@ export const TOOLS: Tool[] = [
           type: "number",
           description: "Min average listing price in NIS. Optional.",
         },
-        needs_celiac_friendly: {
-          type: "boolean",
-          description: "True if family needs gluten-free venues nearby. Adds Celiac proximity to ranking.",
-        },
         family_label_contains: {
           type: "string",
           description: "Substring match against the neighborhood's family character (e.g. 'דתי-לאומי', 'חילוני', 'משפחתי').",
@@ -40,7 +37,7 @@ export const TOOLS: Tool[] = [
   {
     name: "compare_neighborhoods",
     description:
-      "Compare 2-4 specific neighborhoods side-by-side on price, GreenScore, school score, distance to amenities, and Celiac availability.",
+      "Compare 2-4 specific neighborhoods side-by-side on price, GreenScore, school score, and distance to amenities.",
     input_schema: {
       type: "object",
       properties: {
@@ -117,13 +114,12 @@ type DBNbCenter = { id: string; center: { coordinates: [number, number] } };
 type SbClient = ReturnType<typeof adminSupabase>;
 
 async function loadCorpus(sb: SbClient) {
-  const [{ data: nbs }, { data: nbCenters }, { data: metrics }, { data: pois }, { data: schools }] =
+  const [{ data: nbs }, { data: nbCenters }, { data: metrics }, { data: transit }] =
     await Promise.all([
       sb.from("neighborhoods").select("id, name_he, family_label, summary_he, aliases"),
       sb.from("neighborhoods_geojson").select("id, center"),
       sb.from("neighborhood_metrics").select("*"),
-      sb.from("pois_geojson").select("type, point"),
-      sb.from("schools_geojson").select("meitzav_score, point"),
+      sb.from("pois_geojson").select("type, point").eq("type", "transit"),
     ]);
 
   const centerById = new Map<string, [number, number]>();
@@ -140,8 +136,14 @@ async function loadCorpus(sb: SbClient) {
     nbs: (nbs ?? []) as DBNeighborhood[],
     centerById,
     metricsByNb,
-    pois: (pois ?? []) as DBPOI[],
-    schools: (schools ?? []) as DBSchool[],
+    // Places and schools come from the same static files the map uses, so the
+    // assistant and the map never disagree. The DB only adds train stations.
+    pois: [
+      ...((transit ?? []) as DBPOI[]),
+      ...loadTransitStops().map((t) => ({ type: "transit", point: { coordinates: [t.lon, t.lat] as [number, number] } })),
+      ...loadStaticPois().map((p) => ({ type: p.type, point: { coordinates: [p.lon, p.lat] as [number, number] } })),
+    ],
+    schools: loadSchools().map((x) => ({ meitzav_score: x.meitzav_score, point: { coordinates: [x.lon as number, x.lat as number] as [number, number] } })),
   };
 }
 
@@ -176,15 +178,6 @@ function nearestSchoolMeters(from: [number, number], schools: DBSchool[]): numbe
   return best;
 }
 
-function poisWithin(from: [number, number], pois: DBPOI[], type: string, meters: number): number {
-  let count = 0;
-  for (const p of pois) {
-    if (p.type !== type || !p.point) continue;
-    if (haversineMeters(from, p.point.coordinates) <= meters) count++;
-  }
-  return count;
-}
-
 function factsFor(
   nb: DBNeighborhood,
   metrics: DBMetrics | undefined,
@@ -202,8 +195,6 @@ function factsFor(
     transitMeters: nearestPoiMeters(center, pois, "transit"),
     quietScore: metrics?.quiet_score ?? 70,
     greenScore: metrics?.green_score ?? 70,
-    celiacDistance: nearestPoiMeters(center, pois, "celiac"),
-    celiacDensity: poisWithin(center, pois, "celiac", 1000),
   };
 }
 
@@ -217,11 +208,6 @@ async function queryNeighborhoods(
   const maxPrice = Number(input.max_listing_price_nis ?? Infinity);
   const minPrice = Number(input.min_listing_price_nis ?? 0);
   const familyContains = (input.family_label_contains as string | undefined)?.trim();
-  const needsCeliac = input.needs_celiac_friendly === true;
-
-  const adjustedPersona: Persona = needsCeliac
-    ? { ...persona, celiacInFamily: true }
-    : persona;
 
   const ranked = nbs
     .map((nb) => {
@@ -229,7 +215,7 @@ async function queryNeighborhoods(
       if (!center) return null;
       const metrics = metricsByNb.get(nb.id);
       const facts = factsFor(nb, metrics, center, pois, schools);
-      const breakdown = breakdownFor(facts, adjustedPersona);
+      const breakdown = breakdownFor(facts, persona);
       const score = breakdown.reduce((s, r) => s + r.hit, 0);
       return { nb, metrics, facts, score };
     })
@@ -248,8 +234,7 @@ async function queryNeighborhoods(
     const price = r.metrics?.avg_listing_price ?? 0;
     const pricePart = price > 0 ? `, חציון ₪${(price / 1_000_000).toFixed(2)}M` : ", אין נתוני מחיר עדכניים";
     const greenPart = r.facts.greenScore ? ` · GS ${r.facts.greenScore}` : "";
-    const celiacPart = r.facts.celiacDistance != null ? ` · GF ${Math.round(r.facts.celiacDistance)}m` : "";
-    return `- ${r.nb.id} (${r.nb.name_he}): התאמה ${Math.round(r.score)}/100${pricePart}${greenPart}${celiacPart}. ${r.nb.family_label ?? ""}`;
+    return `- ${r.nb.id} (${r.nb.name_he}): התאמה ${Math.round(r.score)}/100${pricePart}${greenPart}. ${r.nb.family_label ?? ""}`;
   });
 
   return {
@@ -285,7 +270,7 @@ async function compareNeighborhoods(
     const pricePart = price > 0
       ? `חציון ₪${(price / 1_000_000).toFixed(2)}M${yoy != null ? ` (${yoy > 0 ? "+" : ""}${Number(yoy).toFixed(1)}%)` : ""}`
       : "אין נתוני מחיר עדכניים";
-    return `- ${nb.name_he}: התאמה ${score}/100 · ${pricePart} · בית ספר ${facts.schoolWalkMeters ? Math.round(facts.schoolWalkMeters) + "m" : "?"} · פארק ${facts.parkMeters ? Math.round(facts.parkMeters) + "m" : "?"} · GF ${facts.celiacDistance ? Math.round(facts.celiacDistance) + "m" : "אין"}`;
+    return `- ${nb.name_he}: התאמה ${score}/100 · ${pricePart} · בית ספר ${facts.schoolWalkMeters ? Math.round(facts.schoolWalkMeters) + "m" : "?"} · פארק ${facts.parkMeters ? Math.round(facts.parkMeters) + "m" : "?"}`;
   });
 
   return {

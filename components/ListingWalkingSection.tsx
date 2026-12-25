@@ -17,14 +17,13 @@ type Props = {
   listingId: string;
 };
 
-/** POI types we show, in display order. `celiac` and `community` are present
+/** POI types we show, in display order. `community` is present
  *  in the data but skipped here to keep the section compact for V1. */
 const POI_DISPLAY: { key: string; he: string; icon: string }[] = [
   { key: "preschool", he: "גן ילדים", icon: "kid" },
   { key: "shop",      he: "סופר",     icon: "cart" },
   { key: "park",      he: "פארק",    icon: "tree" },
   { key: "transit",   he: "תחבורה",  icon: "bus" },
-  { key: "celiac",    he: "ללא גלוטן", icon: "gluten" },
 ];
 
 const WALK_M_PER_MIN = 83; // ~5 km/h average walking speed

@@ -519,7 +519,7 @@ export function ConciergeScreen({
             </div>
           </div>
 
-          {/* GreenScore corner badge — clickable, opens breakdown sheet.
+          {/* GreenScore corner badge — clickable, opens the explanation sheet.
               Lives in the bottom-start corner above the carousel so it
               doesn't compete with the top overlay row. */}
           {selected && !(isMobile && peekOpen) && (
@@ -545,13 +545,13 @@ export function ConciergeScreen({
                 cursor: "pointer",
                 fontFamily: "inherit",
               }}
-              aria-label={`פתח פירוט GreenScore עבור ${selected.he}`}
+              aria-label={`פתח הסבר על GreenScore עבור ${selected.he}`}
             >
               <ScoreChip value={selected.greenScore} color="var(--green-positive)" size="sm" />
               <div style={{ textAlign: "start" }}>
                 <div style={{ fontSize: 12, fontWeight: 700 }}>{selected.he}</div>
                 <div style={{ fontSize: 10, color: "var(--grey-500)" }}>
-                  GreenScore · לחצו לפירוט
+                  GreenScore · לחצו להסבר
                 </div>
               </div>
             </button>

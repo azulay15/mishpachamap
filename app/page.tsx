@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { serverSupabase } from "@/lib/supabase";
 import { HomeScreen } from "@/components/HomeScreen";
 import { MOCK_DATA } from "@/lib/mockData";
+import { CityComingSoon } from "@/components/CityComingSoon";
 import { fetchConciergeData } from "@/lib/assembleConcierge";
 import { defaultCity } from "@/lib/cities";
 import { LAST_CITY_COOKIE, cityFromCookie } from "@/lib/lastCity";
@@ -51,5 +52,6 @@ export default async function HomePage({
   const data = await fetchConciergeData(sb, city);
   if (data) return <HomeScreen data={data} city={city} />;
 
-  return <HomeScreen data={MOCK_DATA} city={defaultCity()} />;
+  // Never fall back to made-up data on the live site.
+  return <CityComingSoon city={city} />;
 }

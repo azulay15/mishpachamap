@@ -19,8 +19,6 @@
     "polygons:build": "tsx scripts/ingest/build_neighborhoods.ts",
     "polygons:validate": "tsx scripts/validate_polygons.ts",
     "ingest:listings": "tsx scripts/ingest/seed_listings.ts",
-    "ingest:celiac": "tsx scripts/ingest/seed_celiac.ts",
-    "ingest:playgrounds": "tsx scripts/ingest/seed_playgrounds.ts",
     "ingest:poi:photos": "tsx scripts/ingest/poi_photos.ts",
     "ingest:elections": "tsx scripts/ingest/elections.ts",
     "ingest:elections:stations": "tsx scripts/ingest/elections_stations.ts",

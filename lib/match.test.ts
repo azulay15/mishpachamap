@@ -13,8 +13,6 @@ function fakeFacts(overrides: Partial<NeighborhoodFacts> = {}): NeighborhoodFact
     transitMeters: 600,
     quietScore: 80,
     greenScore: 75,
-    celiacDistance: 600,
-    celiacDensity: 3,
     ...overrides,
   };
 }
@@ -38,10 +36,9 @@ describe("breakdownFor", () => {
     expect(quietRows).toHaveLength(1);
   });
 
-  it("celiacInFamily auto-promotes Celiac-Friendly to a must", () => {
-    const persona: Persona = { ...PERSONA_DEFAULT, must: [], nice: [], celiacInFamily: true };
-    const rows = breakdownFor(fakeFacts(), persona);
-    expect(rows.map((r) => r.label)).toContain("Celiac-Friendly");
+  it("ignores the retired gluten-free feature in a saved profile", () => {
+    const persona: Persona = { ...PERSONA_DEFAULT, must: ["Celiac-Friendly"], nice: ["Celiac-Friendly"] };
+    expect(breakdownFor(fakeFacts(), persona).map((r) => r.label)).toEqual(["תקציב"]);
   });
 
   it("weights normalise to ~100", () => {

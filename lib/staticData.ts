@@ -157,6 +157,14 @@ export function loadSchools(city: City = defaultCity()): StaticSchool[] {
   );
 }
 
+export type Preschool = { semel: number; name: string; kind: "gan" | "daycare"; lon: number; lat: number };
+
+/** Kindergartens and daycare centres from the same Ministry of Education file as
+ *  the schools. Empty for a city whose file has none (NYC). */
+export function loadPreschools(city: City = defaultCity()): Preschool[] {
+  return readJsonSafe<{ preschools?: Preschool[] }>(city.files.schools, {}).preschools ?? [];
+}
+
 export function loadTransitStops(city: City = defaultCity()): BusStop[] {
   return readJsonSafe<{ stops: BusStop[] }>(city.files.transit, { stops: [] }).stops;
 }

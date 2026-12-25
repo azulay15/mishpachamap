@@ -41,8 +41,8 @@ export default async function SavedPage() {
     }));
   }
 
-  // Fallback to mock-mode data so the page works in preview mode too.
-  if (neighborhoods.length === 0) {
+  // Preview mode only (no Supabase env): sample data, never on the live site.
+  if (!envConfigured()) {
     neighborhoods = MOCK_DATA.neighborhoods.map((n) => ({
       id: n.id,
       he: n.he,
@@ -50,7 +50,7 @@ export default async function SavedPage() {
       summary: n.summary,
     }));
   }
-  if (listings.length === 0) {
+  if (!envConfigured()) {
     listings = Object.values(MOCK_DATA.listingsByNeighborhood)
       .flat()
       .map((l) => ({

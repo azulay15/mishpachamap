@@ -139,8 +139,6 @@ const NEIGHBORHOODS: MockNeighborhood[] = N.map((n) => ({
     transitMeters: 1200,
     quietScore: 70,
     greenScore: n.greenScore,
-    celiacDistance: 800,
-    celiacDensity: 2,
   },
 }));
 
@@ -186,12 +184,6 @@ const POIS_RAW: { id: string; type: string; name: string; pos: [number, number] 
   { id: "c3", type: "community", pos: [1100, 770], name: "מרכז קהילתי מוריה" },
   { id: "c4", type: "community", pos: [870, 640], name: "מתנ\"ס מודיעין" },
   { id: "c5", type: "community", pos: [540, 365], name: "בית כנסת משואה" },
-  // Celiac-Friendly
-  { id: "celiac-1", type: "celiac", pos: [1080, 470], name: "Free Slice Pizza" },
-  { id: "celiac-2", type: "celiac", pos: [880, 440], name: "מאפיית הגלוטן החופשית" },
-  { id: "celiac-3", type: "celiac", pos: [1180, 720], name: "Susu Sushi · תפריט GF" },
-  { id: "celiac-4", type: "celiac", pos: [1010, 540], name: "שופרסל דיל · מדף מיוחד" },
-  { id: "celiac-5", type: "celiac", pos: [900, 380], name: "טבע נטורל הכרמים" },
 ];
 
 const POIS: MockPOIFeature[] = POIS_RAW.map((p) => ({

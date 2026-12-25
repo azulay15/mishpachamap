@@ -93,7 +93,7 @@ export function CompareSheet({ items, persona, electionsByNeighborhood, onClose,
     {
       label: "בתי ספר (ציון)",
       get: (n) => n.schoolScore,
-      format: (v) => String(v),
+      format: (v) => (v > 0 ? String(v) : "—"),
       higherIsBetter: true,
     },
     {
@@ -117,12 +117,6 @@ export function CompareSheet({ items, persona, electionsByNeighborhood, onClose,
     {
       label: "מרחק לתחבורה",
       get: (n) => n.facts.transitMeters ?? Infinity,
-      format: (v) => (v === Infinity ? "—" : `${Math.round(v)}m`),
-      higherIsBetter: false,
-    },
-    {
-      label: "ללא גלוטן (טווח)",
-      get: (n) => n.facts.celiacDistance ?? Infinity,
       format: (v) => (v === Infinity ? "—" : `${Math.round(v)}m`),
       higherIsBetter: false,
     },
